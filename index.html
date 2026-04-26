@@ -1,0 +1,3409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS Certified AI Practitioner - Presentación Interactiva</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #00D9FF;
+            --secondary: #9D4EDD;
+            --accent: #FFD60A;
+            --dark: #0a0e27;
+            --darker: #050812;
+            --text-light: #e0e6ff;
+            --text-muted: #a0afc0;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            color: var(--text-light);
+        }
+
+        .presentation {
+            height: 100vh;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+        }
+
+        .slide {
+            height: 100vh;
+            width: 100%;
+            scroll-snap-align: start;
+            scroll-snap-stop: always;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            position: relative;
+            background: linear-gradient(135deg, rgba(10, 14, 39, 0.9) 0%, rgba(5, 8, 18, 0.95) 100%);
+            overflow: hidden;
+        }
+
+        .slide::before {
+            display: none;
+        }
+
+        .slide::after {
+            display: none;
+        }
+
+        .slide-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+            width: 100%;
+            animation: slideInUp 0.8s ease-out;
+            overflow-y: auto;
+            overflow-x: visible;
+            max-height: 85vh;
+            padding-right: 1rem;
+        }
+
+        .slide-content::-webkit-scrollbar {
+            display: none;
+        }
+
+        .slide-content::-webkit-scrollbar-track {
+            display: none;
+        }
+
+        .slide-content::-webkit-scrollbar-thumb {
+            display: none;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(30px); }
+        }
+
+        h1 {
+            font-family: 'Orbitron', monospace;
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.8rem;
+            text-shadow: 0 0 30px rgba(0, 217, 255, 0.3);
+            text-align: center;
+        }
+
+        h2 {
+            font-family: 'Orbitron', monospace;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        h3 {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-bottom: 0.8rem;
+            text-align: center;
+        }
+
+        h4 {
+            font-family: 'Orbitron', monospace;
+            color: var(--primary);
+            font-size: 1rem;
+            margin-top: 0.8rem;
+            margin-bottom: 0.4rem;
+        }
+
+        p, li {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: var(--text-light);
+            margin-bottom: 0.6rem;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .highlight {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+            margin: 1rem 0;
+            padding: 0.5rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 0.8rem;
+            margin: 1rem 0;
+        }
+
+        .card {
+            background: rgba(157, 78, 221, 0.1);
+            border-left: 4px solid var(--secondary);
+            padding: 0.8rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .card:hover {
+            background: rgba(157, 78, 221, 0.15);
+            transform: translateY(-3px);
+        }
+
+        .card h4 {
+            color: var(--primary);
+            margin-bottom: 0.2rem;
+            margin-top: 0;
+            font-size: 1rem;
+        }
+
+        .card p {
+            margin-bottom: 0.4rem;
+            font-size: 0.9rem;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.1), rgba(157, 78, 221, 0.1));
+            border: 1px solid var(--primary);
+            padding: 0.8rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        /* Ensure stat-boxes have room to grow on all sides */
+        .grid-2:has(.stat-box) {
+            padding: 1.5rem 2rem !important;
+            gap: 1.5rem !important;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.2rem;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        ul {
+            list-style: none;
+            text-align: left;
+            margin-left: 0.8rem;
+        }
+
+        li {
+            margin-bottom: 0.4rem;
+        }
+
+        li::before {
+            content: '▸ ';
+            color: var(--primary);
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        .content-box {
+            background: rgba(0, 217, 255, 0.05);
+            border: 2px solid rgba(0, 217, 255, 0.2);
+            border-radius: 12px;
+            padding: 1.2rem;
+            margin: 0.8rem 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .progress-container {
+            margin: 1rem 0;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.4rem;
+            font-size: 0.9rem;
+        }
+
+        .progress-bar {
+            background: rgba(0, 217, 255, 0.1);
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 4px;
+            animation: fillBar 2.5s ease-out forwards;
+        }
+
+        @keyframes fillBar {
+            from { width: 0%; }
+            to { width: var(--width); }
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: var(--darker);
+            padding: 0.4rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin: 0.3rem 0.3rem 0.3rem 0;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .badge:nth-child(1) { animation-delay: 0s; }
+        .badge:nth-child(2) { animation-delay: 0.3s; }
+        .badge:nth-child(3) { animation-delay: 0.6s; }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(0, 217, 255, 0.7); }
+            50% { box-shadow: 0 0 0 8px rgba(0, 217, 255, 0); }
+        }
+
+        .domain-label {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: var(--darker);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-family: 'Orbitron', monospace;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+        }
+
+        .navbar {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: rgba(10, 14, 39, 0.8);
+            border: 1px solid rgba(0, 217, 255, 0.3);
+            border-radius: 12px;
+            padding: 0.8rem;
+            backdrop-filter: blur(10px);
+            opacity: 0.6;
+            transition: all 0.3s ease;
+            z-index: 100;
+            max-height: 60px;
+            overflow: hidden;
+        }
+
+        .navbar:hover {
+            opacity: 1;
+            background: rgba(10, 14, 39, 0.95);
+            max-height: 500px;
+        }
+
+        .navbar-button {
+            background: transparent;
+            color: var(--primary);
+            border: none;
+            cursor: pointer;
+            font-family: 'Orbitron', monospace;
+            font-size: 0.85rem;
+            padding: 0.4rem 0.8rem;
+            margin: 0.2rem 0;
+            transition: all 0.2s ease;
+            display: block;
+            width: 100%;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        .navbar-button:hover {
+            color: var(--accent);
+            transform: translateX(4px);
+        }
+
+        .slide-counter {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            font-family: 'Orbitron', monospace;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--darker);
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 8px;
+            font-family: 'Orbitron', monospace;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.5);
+        }
+
+        .flow-steps {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+        }
+
+        .flow-box {
+            width: 70px;
+            height: 70px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            font-weight: bold;
+            color: var(--darker);
+            font-size: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 217, 255, 0.3);
+        }
+
+        .flow-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-top: 0.5rem;
+        }
+
+        .flow-arrow {
+            font-size: 1.5rem;
+            color: var(--primary);
+            animation: bounce 1.5s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(4px); }
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        @media (max-width: 900px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 1.8rem; }
+            .grid-2, .grid-3, .two-column { grid-template-columns: 1fr; }
+            .slide { padding: 1rem; }
+            .slide-content { max-width: 100%; }
+        }
+
+        .timeline-compact {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .timeline-item-compact {
+            display: flex;
+            gap: 0.8rem;
+            align-items: flex-start;
+            animation: slideInLeft 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .timeline-item-compact:nth-child(1) { animation-delay: 0s; }
+        .timeline-item-compact:nth-child(2) { animation-delay: 0.2s; }
+        .timeline-item-compact:nth-child(3) { animation-delay: 0.4s; }
+        .timeline-item-compact:nth-child(4) { animation-delay: 0.6s; }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .timeline-dot-compact {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            flex-shrink: 0;
+            margin-top: 0.2rem;
+        }
+
+        .timeline-content-compact {
+            flex: 1;
+        }
+
+        .timeline-content-compact strong {
+            color: var(--primary);
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+
+        .timeline-content-compact p {
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        .param-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+            margin: 1rem 0;
+        }
+
+        .param-card {
+            background: rgba(157, 78, 221, 0.1);
+            border-left: 4px solid var(--secondary);
+            padding: 0.8rem;
+            border-radius: 8px;
+        }
+
+        .param-card h4 {
+            margin-top: 0;
+            margin-bottom: 0.2rem;
+            font-size: 1rem;
+        }
+
+        .param-card p {
+            margin: 0.2rem 0;
+            font-size: 0.9rem;
+        }
+
+        /* BAR CHART STYLES FOR DOMAIN DISTRIBUTION */
+        .bar-chart-container {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            gap: 0.8rem;
+            height: 200px;
+            margin: 1.5rem 0;
+            position: relative;
+        }
+
+        .bar-chart-grid {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(0, 217, 255, 0.2) 0%, transparent 50%, rgba(0, 217, 255, 0.2) 100%);
+        }
+
+        .bar-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .bar {
+            width: 80%;
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+            border-radius: 8px 8px 0 0;
+            position: relative;
+            overflow: hidden;
+            animation: growBar 1.5s ease-out forwards;
+            opacity: 0;
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.3);
+        }
+
+        .bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: barShine 2s infinite;
+        }
+
+        @keyframes barShine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .bar-group:nth-child(2) .bar { animation-delay: 0s; }
+        .bar-group:nth-child(3) .bar { animation-delay: 0.15s; }
+        .bar-group:nth-child(4) .bar { animation-delay: 0.3s; }
+        .bar-group:nth-child(5) .bar { animation-delay: 0.45s; }
+        .bar-group:nth-child(6) .bar { animation-delay: 0.6s; }
+
+        @keyframes growBar {
+            from {
+                opacity: 0;
+                height: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .bar-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        .bar-value {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Orbitron', monospace;
+            color: var(--primary);
+            font-size: 0.95rem;
+            font-weight: bold;
+            opacity: 0;
+            animation: fadeInValue 1.5s ease-out forwards;
+        }
+
+        @keyframes fadeInValue {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .bar-group:nth-child(2) .bar-value { animation-delay: 0.6s; }
+        .bar-group:nth-child(3) .bar-value { animation-delay: 0.75s; }
+        .bar-group:nth-child(4) .bar-value { animation-delay: 0.9s; }
+        .bar-group:nth-child(5) .bar-value { animation-delay: 1.05s; }
+        .bar-group:nth-child(6) .bar-value { animation-delay: 1.2s; }
+
+        /* ANIMATED STAT BADGES */
+        .stat-badges {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .stat-badge {
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.15), rgba(157, 78, 221, 0.15));
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            padding: 1.2rem;
+            text-align: center;
+            animation: badgePulse 2s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-badge::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 217, 255, 0.1) 0%, transparent 70%);
+            animation: shiftGlow 3s ease-in-out infinite;
+        }
+
+        .stat-badge-value {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--accent);
+            font-family: 'Orbitron', monospace;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-badge-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes badgePulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 10px rgba(0, 217, 255, 0.3); }
+            50% { transform: scale(1.02); box-shadow: 0 0 20px rgba(0, 217, 255, 0.5); }
+        }
+
+        @keyframes shiftGlow {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* ANIMATED CHECKLIST */
+        .checklist {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin: 1.5rem 0;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem;
+            background: rgba(0, 217, 255, 0.05);
+            border-left: 4px solid var(--primary);
+            border-radius: 4px;
+            animation: slideInRight 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        .checklist-item:nth-child(1) { animation-delay: 0s; }
+        .checklist-item:nth-child(2) { animation-delay: 0.15s; }
+        .checklist-item:nth-child(3) { animation-delay: 0.3s; }
+        .checklist-item:nth-child(4) { animation-delay: 0.45s; }
+        .checklist-item:nth-child(5) { animation-delay: 0.6s; }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .checklist-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--darker);
+            font-weight: bold;
+            flex-shrink: 0;
+            font-size: 0.9rem;
+        }
+
+        .checklist-text {
+            flex: 1;
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+
+        /* HIERARCHY DIAGRAM */
+        .hierarchy {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            margin: 1.5rem 0;
+        }
+
+        .hierarchy-level {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(157, 78, 221, 0.1);
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary);
+            animation: slideInDown 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        .hierarchy-level:nth-child(1) { animation-delay: 0s; }
+        .hierarchy-level:nth-child(2) { animation-delay: 0.15s; }
+        .hierarchy-level:nth-child(3) { animation-delay: 0.3s; }
+        .hierarchy-level:nth-child(4) { animation-delay: 0.45s; }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hierarchy-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--darker);
+            font-weight: bold;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .hierarchy-content {
+            flex: 1;
+        }
+
+        .hierarchy-content strong {
+            color: var(--primary);
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+
+        .hierarchy-content p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* COMPARISON BADGES */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            overflow: visible;
+        }
+
+        .comparison-badge {
+            padding: 1.2rem;
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.1), rgba(157, 78, 221, 0.1));
+            border: 2px solid rgba(0, 217, 255, 0.3);
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        .comparison-badge:nth-child(1) { animation-delay: 0s; }
+        .comparison-badge:nth-child(2) { animation-delay: 0.15s; }
+        .comparison-badge:nth-child(3) { animation-delay: 0.3s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .comparison-badge:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.2);
+        }
+
+        .comparison-badge h4 {
+            margin: 0 0 0.8rem 0;
+            color: var(--primary);
+        }
+
+        .comparison-badge p {
+            margin: 0.4rem 0;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .comparison-badge-highlight {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--darker);
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-weight: 700;
+            display: inline-block;
+            margin-top: 0.6rem;
+        }
+
+        /* METRIC INDICATOR */
+        .metric-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .metric-item {
+            background: rgba(0, 217, 255, 0.05);
+            border: 1px solid rgba(0, 217, 255, 0.2);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            animation: scaleIn 0.5s ease-out forwards;
+            opacity: 0;
+        }
+
+        .metric-item:nth-child(1) { animation-delay: 0s; }
+        .metric-item:nth-child(2) { animation-delay: 0.1s; }
+        .metric-item:nth-child(3) { animation-delay: 0.2s; }
+        .metric-item:nth-child(4) { animation-delay: 0.3s; }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .metric-value {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--primary);
+            font-family: 'Orbitron', monospace;
+        }
+
+        .metric-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.4rem;
+        }
+
+        /* PROCESS FLOW VISUAL */
+        .process-flow {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .process-step {
+            flex: 1;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .process-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--darker);
+            font-weight: bold;
+            margin: 0 auto 0.6rem;
+            animation: pop 0.5s ease-out forwards;
+            opacity: 0;
+            font-size: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 217, 255, 0.4), inset 0 -2px 8px rgba(0, 0, 0, 0.2);
+            border: 3px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .process-step:nth-child(1) .process-circle { animation-delay: 0s; }
+        .process-step:nth-child(2) .process-circle { animation-delay: 0.1s; }
+        .process-step:nth-child(3) .process-circle { animation-delay: 0.2s; }
+        .process-step:nth-child(4) .process-circle { animation-delay: 0.3s; }
+        .process-step:nth-child(5) .process-circle { animation-delay: 0.4s; }
+
+        @keyframes pop {
+            0% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .process-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .process-arrow {
+            flex: 0.5;
+            text-align: center;
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        /* INFO CARDS WITH ICONS */
+        .info-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+            margin: 1.5rem 0;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.1), rgba(157, 78, 221, 0.05));
+            border: 1px solid rgba(0, 217, 255, 0.2);
+            border-radius: 8px;
+            padding: 1.2rem;
+            display: flex;
+            gap: 1rem;
+            animation: slideInUp 0.5s ease-out forwards;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .info-card:nth-child(1) { animation-delay: 0s; }
+        .info-card:nth-child(2) { animation-delay: 0.1s; }
+        .info-card:nth-child(3) { animation-delay: 0.2s; }
+        .info-card:nth-child(4) { animation-delay: 0.3s; }
+
+        .info-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+        }
+
+        .info-icon {
+            font-size: 2rem;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        .info-content {
+            flex: 1;
+        }
+
+        .info-content h4 {
+            margin: 0 0 0.3rem 0;
+            font-size: 1rem;
+        }
+
+        .info-content p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* DOMAIN INTRO SLIDES */
+        .domain-intro {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .domain-number {
+            font-size: 5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            animation: pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .domain-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .domain-title {
+            font-size: 2.5rem;
+            font-family: 'Orbitron', monospace;
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            animation: slideInDown 0.6s ease-out 0.2s forwards;
+            opacity: 0;
+        }
+
+        .domain-subtitle {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            margin-bottom: 2rem;
+            animation: slideInDown 0.6s ease-out 0.3s forwards;
+            opacity: 0;
+        }
+
+        .domain-description {
+            max-width: 700px;
+            font-size: 1rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            animation: slideInUp 0.6s ease-out 0.4s forwards;
+            opacity: 0;
+        }
+
+        .domain-percentage {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--darker);
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-family: 'Orbitron', monospace;
+            font-size: 1.1rem;
+            font-weight: 700;
+            animation: slideInUp 0.6s ease-out 0.5s forwards;
+            opacity: 0;
+            display: inline-block;
+        }
+        /* === GSAP ANIMATION OVERRIDES === */
+        /* Se activan cuando GSAP esta cargado (body.gsap-ready) */
+
+        body.gsap-ready .slide-content,
+        body.gsap-ready .timeline-item-compact,
+        body.gsap-ready .checklist-item,
+        body.gsap-ready .hierarchy-level,
+        body.gsap-ready .comparison-badge,
+        body.gsap-ready .metric-item,
+        body.gsap-ready .process-circle,
+        body.gsap-ready .info-card,
+        body.gsap-ready .bar,
+        body.gsap-ready .bar-value,
+        body.gsap-ready .domain-title,
+        body.gsap-ready .domain-subtitle,
+        body.gsap-ready .domain-description,
+        body.gsap-ready .domain-percentage {
+            animation: none;
+            opacity: 0;
+        }
+
+
+        /* Dot grid sutil en el fondo */
+        .presentation::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-image: radial-gradient(circle, rgba(0, 217, 255, 0.06) 1px, transparent 1px);
+            background-size: 45px 45px;
+            pointer-events: none;
+            z-index: 0;
+            animation: gridPulse 10s ease-in-out infinite;
+        }
+
+        @keyframes gridPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+    </style>
+
+    <!-- GSAP Libraries for Professional Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/CustomEase.min.js"></script>
+</head>
+<body>
+    <div class="presentation">
+        <!-- SLIDE 1: Presentación -->
+        <section class="slide">
+            <div class="slide-content">
+                <div style="display: flex; gap: 2rem; align-items: center; justify-content: center; margin-bottom: 2rem; flex-wrap: wrap;">
+                    <div style="font-size: 4rem;">🚀</div>
+                    <!-- AWS Certification Badge -->
+                    <div style="width: 140px; height: 140px; border-radius: 50%; background: conic-gradient(from 0deg, #FF9900, #146EB4, #FF9900); padding: 3px; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(255, 153, 0, 0.3);">
+                        <div style="width: 100%; height: 100%; border-radius: 50%; background: linear-gradient(135deg, #0a0e27, #050812); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 2.5rem;">
+                            🤖
+                        </div>
+                    </div>
+                </div>
+
+                <h1 style="text-align: center;">AWS Certified<br>AI Practitioner</h1>
+                <p class="subtitle" style="text-align: center; font-size: 1.1rem; margin: 1.5rem 0;">Domina la Inteligencia Artificial en AWS</p>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 1rem; margin: 2.5rem 0; max-width: 500px; margin-left: auto; margin-right: auto;">
+                    <div style="background: linear-gradient(135deg, rgba(0, 217, 255, 0.15), rgba(0, 217, 255, 0.05)); border: 1px solid rgba(0, 217, 255, 0.3); border-radius: 12px; padding: 1rem; text-align: center;">
+                        <div style="font-size: 1.8rem; margin-bottom: 0.5rem;">🧠</div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted);">5 Dominios</div>
+                    </div>
+                    <div style="background: linear-gradient(135deg, rgba(157, 78, 221, 0.15), rgba(157, 78, 221, 0.05)); border: 1px solid rgba(157, 78, 221, 0.3); border-radius: 12px; padding: 1rem; text-align: center;">
+                        <div style="font-size: 1.8rem; margin-bottom: 0.5rem;">🔧</div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted);">50+ Servicios</div>
+                    </div>
+                    <div style="background: linear-gradient(135deg, rgba(255, 214, 10, 0.15), rgba(255, 214, 10, 0.05)); border: 1px solid rgba(255, 214, 10, 0.3); border-radius: 12px; padding: 1rem; text-align: center;">
+                        <div style="font-size: 1.8rem; margin-bottom: 0.5rem;">📖</div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted);">Fundamental</div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;">Certificación oficial AWS • Actualizado 2026 • Basado en AIF-C01</p>
+                    <button class="btn" style="padding: 1rem 2.5rem; font-size: 1.1rem;" onclick="scrollToSlide(1)">Comienza Tu Viaje →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 2: Portada Oficial -->
+        <section class="slide">
+            <div class="slide-content">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">👨‍🎓</div>
+                <h2>Presentado por</h2>
+                <h3 style="color: var(--accent); margin-bottom: 0.5rem;">Rubén Mora Vargas</h3>
+                <p style="color: var(--text-muted); margin-bottom: 2rem;">Maestría en Dirección General de Tecnologías de Información</p>
+                <div style="margin-top: 2rem;">
+                    <h4 style="text-align: center; margin-bottom: 1.5rem;">🎓 Universidades Host</h4>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem;">
+                        <div class="university-card" style="background: linear-gradient(135deg, rgba(0, 217, 255, 0.1), rgba(157, 78, 221, 0.05)); border: 1px solid rgba(0, 217, 255, 0.3); border-radius: 8px; padding: 1rem; text-align: center; font-size: 0.9rem;">
+                            <div style="font-size: 1.8rem; margin-bottom: 0.5rem;">🇨🇷</div>
+                            Universidad Nacional<br>de Costa Rica
+                        </div>
+                        <div class="university-card" style="background: linear-gradient(135deg, rgba(157, 78, 221, 0.1), rgba(0, 217, 255, 0.05)); border: 1px solid rgba(157, 78, 221, 0.3); border-radius: 8px; padding: 1rem; text-align: center; font-size: 0.9rem;">
+                            <div style="font-size: 1.8rem; margin-bottom: 0.5rem;">🇨🇴</div>
+                            Universidad Compensar<br>de Colombia
+                        </div>
+                        <div class="university-card" style="background: linear-gradient(135deg, rgba(255, 214, 10, 0.1), rgba(0, 217, 255, 0.05)); border: 1px solid rgba(255, 214, 10, 0.3); border-radius: 8px; padding: 1rem; text-align: center; font-size: 0.9rem;">
+                            <div style="font-size: 1.8rem; margin-bottom: 0.5rem;">🇨🇴</div>
+                            Universidad Areandina<br>de Colombia
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 3: Mi Experiencia -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2>Mi Experiencia</h2>
+                <p style="margin-top: 1.5rem;">Esta certificación fue mi primer paso en AWS. Confluye áreas sumamente demandadas:</p>
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>🏗️ Arquitectura</h4>
+                        <p>Pensar a gran escala</p>
+                    </div>
+                    <div class="card">
+                        <h4>🔒 Seguridad</h4>
+                        <p>Escribirlo responsablemente</p>
+                    </div>
+                    <div class="card">
+                        <h4>☁️ Cloud</h4>
+                        <p>Infraestructura como requisito</p>
+                    </div>
+                    <div class="card">
+                        <h4>⚙️ DevOps</h4>
+                        <p>Entender operaciones y negocio</p>
+                    </div>
+                </div>
+                <div class="content-box" style="margin-top: 1.5rem;">
+                    <p><strong>Lo más valioso:</strong> No te enseña a entrenar modelos. Te enseña a <span class="highlight">consumir inteligencia vía APIs</span>, lo que realmente harás en producción.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 4: ¿Qué es? -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2>¿Qué es AIF-C01?</h2>
+                <div class="content-box" style="background: linear-gradient(135deg, rgba(0, 217, 255, 0.1), rgba(157, 78, 221, 0.05)); border: 2px solid var(--primary); text-align: center;">
+                    <p style="margin: 0; font-size: 1.05rem;"><strong>Foundational Level</strong> de AWS para <span style="color: var(--accent);">llevar IA a producción</span></p>
+                </div>
+                <div class="grid-2" style="margin-top: 1.5rem;">
+                    <div>
+                        <h4 style="color: var(--primary); margin-bottom: 1rem;">✅ SÍ Valida:</h4>
+                        <div class="checklist">
+                            <div class="checklist-item">
+                                <div class="checklist-icon">✓</div>
+                                <div class="checklist-text">Usar soluciones administradas</div>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checklist-icon">✓</div>
+                                <div class="checklist-text">Integrar vía API</div>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checklist-icon">✓</div>
+                                <div class="checklist-text">Resolver problemas reales</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--accent); margin-bottom: 1rem;">❌ NO Valida:</h4>
+                        <div class="checklist">
+                            <div class="checklist-item" style="border-left-color: var(--accent);">
+                                <div class="checklist-icon" style="background: var(--accent);">✗</div>
+                                <div class="checklist-text">Entrenar desde 0</div>
+                            </div>
+                            <div class="checklist-item" style="border-left-color: var(--accent);">
+                                <div class="checklist-icon" style="background: var(--accent);">✗</div>
+                                <div class="checklist-text">Investigación avanzada</div>
+                            </div>
+                            <div class="checklist-item" style="border-left-color: var(--accent);">
+                                <div class="checklist-icon" style="background: var(--accent);">✗</div>
+                                <div class="checklist-text">ML muy complejo</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 5: Números del Examen -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2>El Examen: Números Clave</h2>
+                <div class="grid-2">
+                    <div class="stat-box">
+                        <div class="stat-number">65</div>
+                        <div class="stat-label">Preguntas (50 scored)</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">90 min</div>
+                        <div class="stat-label">Duración</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">$100</div>
+                        <div class="stat-label">Costo</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">700</div>
+                        <div class="stat-label">Score Mínimo</div>
+                    </div>
+                </div>
+                <div class="content-box">
+                    <p><strong>Tipos:</strong> Opción múltiple, respuesta múltiple, ordenamiento, emparejamiento | <strong>Validez:</strong> 3 años</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 6: Los Cinco Dominios -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2>Distribución del Examen AIF-C01</h2>
+
+                <!-- Mejorado: Bar Chart con mejor diseño -->
+                <div style="margin: 2rem 0; padding: 1.5rem; background: rgba(0, 217, 255, 0.05); border-radius: 12px; border: 1px solid rgba(0, 217, 255, 0.1);">
+                    <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.2rem; align-items: flex-end; height: 280px;">
+                        <!-- Dominio 1 -->
+                        <div style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem;">
+                            <div style="width: 100%; background: linear-gradient(180deg, #00D9FF, #0099CC); height: 90px; border-radius: 8px 8px 0 0; box-shadow: 0 4px 12px rgba(0, 217, 255, 0.25);"></div>
+                            <div style="font-weight: bold; color: #00D9FF; font-size: 1.3rem;">20%</div>
+                            <div style="text-align: center; font-size: 0.8rem; color: var(--text-muted);">Fundamentos<br>IA/ML</div>
+                        </div>
+                        <!-- Dominio 2 -->
+                        <div style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem;">
+                            <div style="width: 100%; background: linear-gradient(180deg, #9D4EDD, #6A2FA0); height: 130px; border-radius: 8px 8px 0 0; box-shadow: 0 4px 12px rgba(157, 78, 221, 0.25);"></div>
+                            <div style="font-weight: bold; color: #9D4EDD; font-size: 1.3rem;">24%</div>
+                            <div style="text-align: center; font-size: 0.8rem; color: var(--text-muted);">IA<br>Generativa</div>
+                        </div>
+                        <!-- Dominio 3 - DESTACADO -->
+                        <div style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem;">
+                            <div style="width: 100%; background: linear-gradient(180deg, #FFD60A, #FFAA00); height: 152px; border-radius: 8px 8px 0 0; box-shadow: 0 6px 20px rgba(255, 214, 10, 0.35);"></div>
+                            <div style="font-weight: bold; color: #FFD60A; font-size: 1.4rem;">28%</div>
+                            <div style="text-align: center; font-size: 0.8rem; color: var(--accent);">⭐ Modelos<br>Fundacionales</div>
+                        </div>
+                        <!-- Dominio 4 -->
+                        <div style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem;">
+                            <div style="width: 100%; background: linear-gradient(180deg, #00D9FF, #0099CC); height: 76px; border-radius: 8px 8px 0 0; box-shadow: 0 4px 12px rgba(0, 217, 255, 0.25);"></div>
+                            <div style="font-weight: bold; color: #00D9FF; font-size: 1.3rem;">14%</div>
+                            <div style="text-align: center; font-size: 0.8rem; color: var(--text-muted);">Responsabilidad<br>en IA</div>
+                        </div>
+                        <!-- Dominio 5 -->
+                        <div style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem;">
+                            <div style="width: 100%; background: linear-gradient(180deg, #9D4EDD, #6A2FA0); height: 76px; border-radius: 8px 8px 0 0; box-shadow: 0 4px 12px rgba(157, 78, 221, 0.25);"></div>
+                            <div style="font-weight: bold; color: #9D4EDD; font-size: 1.3rem;">14%</div>
+                            <div style="text-align: center; font-size: 0.8rem; color: var(--text-muted);">Seguridad &<br>Compliance</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 1rem; padding: 1rem; background: rgba(255, 214, 10, 0.1); border-radius: 8px; border-left: 4px solid var(--accent);">
+                    <p style="margin: 0; color: var(--accent); font-size: 0.9rem;"><strong>⭐ El Dominio 3 es el más importante (28%)</strong> - Conocer RAG, prompting y fine-tuning es crítico</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 7: Comparativa con Otros Clouds -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2>Certificaciones en Otros Clouds</h2>
+                <div class="comparison-grid" style="grid-template-columns: 1fr 1fr;">
+                    <div class="comparison-badge">
+                        <h4>☁️ Microsoft Azure</h4>
+                        <p><strong>AI-900</strong></p>
+                        <p style="font-size: 0.85rem;">$99 • ~60 min</p>
+                        <p style="font-size: 0.85rem;">700/1000</p>
+                        <div class="comparison-badge-highlight">Nivel: Básico</div>
+                    </div>
+                    <div class="comparison-badge">
+                        <h4>🔍 Google Cloud</h4>
+                        <p><strong>AI Leader</strong></p>
+                        <p style="font-size: 0.85rem;">Más empresarial</p>
+                        <p style="font-size: 0.85rem;">~90 min • Vertex AI</p>
+                        <div class="comparison-badge-highlight">Nivel: Intermedio</div>
+                    </div>
+                </div>
+                <div class="content-box" style="background: rgba(0, 217, 255, 0.08); border: 2px solid var(--primary);">
+                    <p style="text-align: center; margin: 0;"><strong>🏆 AWS AIF-C01</strong> es el más completo y demandado. Una buena base aquí → fácil moverse a otros clouds.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 7.5: DOMAIN 1 INTRO -->
+        <section class="slide" style="background: linear-gradient(135deg, rgba(0, 217, 255, 0.15) 0%, rgba(157, 78, 221, 0.1) 100%);">
+            <div class="slide-content domain-intro">
+                <div class="domain-icon">🧠</div>
+                <h2 class="domain-title">DOMINIO 1</h2>
+                <p class="domain-subtitle">Fundamentos de IA y ML</p>
+                <p class="domain-description">¿Por qué importa? Porque aquí aprendes el <strong>por qué</strong> detrás de todo. No puedes dominar IA sin entender ML. Este es tu cimiento.</p>
+                <div class="domain-percentage">📊 20% del Examen</div>
+            </div>
+        </section>
+
+        <!-- SLIDE 8: Terminología Básica -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="domain-label">Dominio 1: Fundamentos de IA y ML (20%)</div>
+                <h2>Terminología Básica</h2>
+                <div class="info-cards">
+                    <div class="info-card">
+                        <div class="info-icon">🤖</div>
+                        <div class="info-content">
+                            <h4>IA</h4>
+                            <p>Sistemas que realizan tareas de inteligencia humana. Concepto más amplio.</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">📊</div>
+                        <div class="info-content">
+                            <h4>ML</h4>
+                            <p>Aprende de datos sin programar cada regla. Subcategoría de IA.</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">🧠</div>
+                        <div class="info-content">
+                            <h4>DL</h4>
+                            <p>Redes neuronales con muchas capas. Subcategoría de ML.</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">🎯</div>
+                        <div class="info-content">
+                            <h4>GenAI</h4>
+                            <p>Modelos generativos que crean contenido. Lo más nuevo.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 9: La Jerarquía -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="domain-label">Dominio 1: Fundamentos de IA y ML (20%)</div>
+                <h2>La Jerarquía: Nesting de Conceptos</h2>
+                <div class="hierarchy">
+                    <div class="hierarchy-level">
+                        <div class="hierarchy-number">1</div>
+                        <div class="hierarchy-content">
+                            <strong>🤖 IA (más amplio)</strong>
+                            <p>Cualquier sistema que simule inteligencia: reglas, bots, ML, todo</p>
+                        </div>
+                    </div>
+                    <div class="hierarchy-level">
+                        <div class="hierarchy-number">2</div>
+                        <div class="hierarchy-content">
+                            <strong>📊 Machine Learning (dentro de IA)</strong>
+                            <p>Aprende de datos. Requiere datos + algoritmos.</p>
+                        </div>
+                    </div>
+                    <div class="hierarchy-level">
+                        <div class="hierarchy-number">3</div>
+                        <div class="hierarchy-content">
+                            <strong>🧠 Deep Learning (dentro de ML)</strong>
+                            <p>Redes neuronales. Requiere mucho cómputo y datos.</p>
+                        </div>
+                    </div>
+                    <div class="hierarchy-level">
+                        <div class="hierarchy-number">4</div>
+                        <div class="hierarchy-content">
+                            <strong>✨ GenAI (dentro de DL)</strong>
+                            <p>Genera contenido creativo. LLMs, diffusion models.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 10: Tipos de Aprendizaje -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="domain-label">Dominio 1: Fundamentos de IA y ML (20%)</div>
+                <h2>Tipos de Aprendizaje</h2>
+                <div class="comparison-grid">
+                    <div class="comparison-badge">
+                        <h4>📚 Supervisado</h4>
+                        <p style="font-size: 0.9rem;">Necesita datos etiquetados</p>
+                        <p style="font-size: 0.85rem; margin: 0.4rem 0;">Clasificación, regresión</p>
+                        <div class="comparison-badge-highlight" style="background: linear-gradient(135deg, var(--primary), var(--accent));">El más común</div>
+                    </div>
+                    <div class="comparison-badge">
+                        <h4>🔍 No Supervisado</h4>
+                        <p style="font-size: 0.9rem;">Datos sin etiquetar</p>
+                        <p style="font-size: 0.85rem; margin: 0.4rem 0;">Clustering, anomalías</p>
+                        <div class="comparison-badge-highlight" style="background: linear-gradient(135deg, var(--secondary), var(--primary));">Descubre patrones</div>
+                    </div>
+                    <div class="comparison-badge">
+                        <h4>🎮 Refuerzo</h4>
+                        <p style="font-size: 0.9rem;">Aprende con recompensas</p>
+                        <p style="font-size: 0.85rem; margin: 0.4rem 0;">Ensayo y error</p>
+                        <div class="comparison-badge-highlight" style="background: linear-gradient(135deg, var(--accent), var(--secondary));">RLHF en LLMs</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 11: Inferencia -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="domain-label">Dominio 1: Fundamentos de IA y ML (20%)</div>
+                <h2>Tipos de Datos e Inferencia</h2>
+                <div style="margin-bottom: 2rem;">
+                    <h4 style="text-align: center; margin-bottom: 1rem;">📊 Tipos de Datos</h4>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.8rem;">
+                        <div style="background: rgba(0, 217, 255, 0.1); border-left: 3px solid var(--primary); padding: 0.8rem; border-radius: 4px; font-size: 0.9rem;">📁 Etiquetados</div>
+                        <div style="background: rgba(157, 78, 221, 0.1); border-left: 3px solid var(--secondary); padding: 0.8rem; border-radius: 4px; font-size: 0.9rem;">🔓 No etiquetados</div>
+                        <div style="background: rgba(255, 214, 10, 0.1); border-left: 3px solid var(--accent); padding: 0.8rem; border-radius: 4px; font-size: 0.9rem;">📋 Estructurados</div>
+                        <div style="background: rgba(0, 217, 255, 0.05); border-left: 3px solid var(--text-muted); padding: 0.8rem; border-radius: 4px; font-size: 0.9rem;">🌊 No estructurados</div>
+                    </div>
+                </div>
+                <h4 style="text-align: center; margin-bottom: 1rem;">⚙️ Tipos de Inferencia</h4>
+                <div class="grid-2">
+                    <div class="card" style="background: linear-gradient(135deg, rgba(0, 217, 255, 0.1), rgba(0, 217, 255, 0.05));">
+                        <h4>⏱️ Batch</h4>
+                        <p>Lote grande periódicamente</p>
+                        <div style="margin-top: 0.8rem; font-size: 0.85rem; color: var(--text-muted);">
+                            <div>✓ Barato</div>
+                            <div>✗ Latencia alta</div>
+                        </div>
+                    </div>
+                    <div class="card" style="background: linear-gradient(135deg, rgba(255, 214, 10, 0.1), rgba(255, 214, 10, 0.05));">
+                        <h4>⚡ Real-time</h4>
+                        <p>Respuesta al instante</p>
+                        <div style="margin-top: 0.8rem; font-size: 0.85rem; color: var(--text-muted);">
+                            <div>✓ Latencia baja</div>
+                            <div>✗ Costo alto</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 12: Cuándo Aplica IA -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="domain-label">Dominio 1: Fundamentos de IA y ML (20%)</div>
+                <h2>¿Cuándo Aplica IA/ML?</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                    <div>
+                        <h4 style="color: var(--primary); margin-bottom: 1rem;">✅ SÍ Aplica:</h4>
+                        <div class="checklist">
+                            <div class="checklist-item">
+                                <div class="checklist-icon">✓</div>
+                                <div class="checklist-text">Apoyar decisiones humanas</div>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checklist-icon">✓</div>
+                                <div class="checklist-text">Escalar procesos manuales</div>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checklist-icon">✓</div>
+                                <div class="checklist-text">Patrones complejos en volúmenes</div>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checklist-icon">✓</div>
+                                <div class="checklist-text">Ahorro real de dinero</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--accent); margin-bottom: 1rem;">❌ NO Aplica:</h4>
+                        <div class="checklist">
+                            <div class="checklist-item" style="border-left-color: var(--accent);">
+                                <div class="checklist-icon" style="background: var(--accent);">✗</div>
+                                <div class="checklist-text">Resultados exactos deterministas</div>
+                            </div>
+                            <div class="checklist-item" style="border-left-color: var(--accent);">
+                                <div class="checklist-icon" style="background: var(--accent);">✗</div>
+                                <div class="checklist-text">Costo > beneficio</div>
+                            </div>
+                            <div class="checklist-item" style="border-left-color: var(--accent);">
+                                <div class="checklist-icon" style="background: var(--accent);">✗</div>
+                                <div class="checklist-text">Datos insuficientes</div>
+                            </div>
+                            <div class="checklist-item" style="border-left-color: var(--accent);">
+                                <div class="checklist-icon" style="background: var(--accent);">✗</div>
+                                <div class="checklist-text">Una regla simple bastaría</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 13: Ciclo de Vida ML -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="domain-label">Dominio 1: Fundamentos de IA y ML (20%)</div>
+                <h2>Ciclo de Vida ML + MLOps</h2>
+                <div class="timeline-compact">
+                    <div class="timeline-item-compact">
+                        <div class="timeline-dot-compact"></div>
+                        <div class="timeline-content-compact">
+                            <strong>1-4: Datos</strong>
+                            <p>Recolección, análisis, preprocesamiento, features</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item-compact">
+                        <div class="timeline-dot-compact"></div>
+                        <div class="timeline-content-compact">
+                            <strong>5-7: Modelo</strong>
+                            <p>Training, hyperparameter tuning, evaluación</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item-compact">
+                        <div class="timeline-dot-compact"></div>
+                        <div class="timeline-content-compact">
+                            <strong>8-10: Producción</strong>
+                            <p>Despliegue, monitoreo, reentrenamiento</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid-2" style="margin-top: 1.5rem;">
+                    <div class="card">
+                        <h4>⚙️ MLOps</h4>
+                        <p>Repetible, versionado, monitoreado. Cómo los modelos sobreviven.</p>
+                    </div>
+                    <div class="card">
+                        <h4>📈 Métricas</h4>
+                        <p>Accuracy, Precision, Recall, F1, AUC, MAE, RMSE, R²</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 13.5: DOMAIN 2 INTRO -->
+        <section class="slide" style="background: linear-gradient(135deg, rgba(157, 78, 221, 0.15) 0%, rgba(0, 217, 255, 0.1) 100%);">
+            <div class="slide-content domain-intro">
+                <div class="domain-icon">⚡</div>
+                <h2 class="domain-title">DOMINIO 2</h2>
+                <p class="domain-subtitle">Fundamentos de IA Generativa</p>
+                <p class="domain-description">¿Por qué importa? Porque GenAI está <strong>transformando el mundo</strong>. LLMs, transformers, embeddings. Esto es lo que todos quieren saber.</p>
+                <div class="domain-percentage">🎯 24% del Examen</div>
+            </div>
+        </section>
+
+        <!-- SLIDE 14: Conceptos GenAI -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="domain-label">Dominio 2: Fundamentos de IA Generativa (24%)</div>
+                <h2>Conceptos Clave</h2>
+                <div class="info-cards">
+                    <div class="info-card">
+                        <div class="info-icon">🔤</div>
+                        <div class="info-content">
+                            <h4>Token</h4>
+                            <p>Unidad mínima de texto. Palabra o fragmento. Crucial para costos de API.</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">✂️</div>
+                        <div class="info-content">
+                            <h4>Chunking</h4>
+                            <p>Dividir documentos largos sin cortar el significado. Base de RAG.</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">📐</div>
+                        <div class="info-content">
+                            <h4>Embeddings</h4>
+                            <p>Convertir texto a vectores numéricos. Fingerprint del significado.</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">🎯</div>
+                        <div class="info-content">
+                            <h4>Vectores</h4>
+                            <p>Números en n-dimensiones. Distancia = similitud semántica.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 15: Arquitecturas -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="domain-label">Dominio 2: Fundamentos de IA Generativa (24%)</div>
+                <h2>Arquitecturas y Modelos</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                    <div class="card">
+                        <h4>🔄 Transformers</h4>
+                        <p style="font-size: 0.9rem;">Arquitectura de todos los LLMs. Atención + paralelismo. Base de ChatGPT.</p>
+                    </div>
+                    <div class="card">
+                        <h4>🏗️ Foundation Models</h4>
+                        <p style="font-size: 0.9rem;">Grandes, pre-entrenados. Reutilizables. Bedrock los vende.</p>
+                    </div>
+                    <div class="card">
+                        <h4>📝 LLMs</h4>
+                        <p style="font-size: 0.9rem;">GPT, Claude, Llama, Titan. Siguen patrón transformer.</p>
+                    </div>
+                    <div class="card">
+                        <h4>🎬 Multi-modal</h4>
+                        <p style="font-size: 0.9rem;">Texto, imagen, audio, video. GPT-4V, Amazon Nova.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <h4>🎨 Diffusion</h4>
+                    <p>Generan imágenes pixel a pixel. Stable Diffusion, DALL-E, Midjourney.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 16: Casos de Uso -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="domain-label">Dominio 2: Fundamentos de IA Generativa (24%)</div>
+                <h2>Casos de Uso Reales</h2>
+                <div class="grid-3">
+                    <div class="card">
+                        <h4>🖼️ Imágenes</h4>
+                        <p>Generación de contenido visual</p>
+                    </div>
+                    <div class="card">
+                        <h4>📝 Resúmenes</h4>
+                        <p>Sintetizar contenido largo</p>
+                    </div>
+                    <div class="card">
+                        <h4>💬 Chatbots</h4>
+                        <p>Asistentes 24/7</p>
+                    </div>
+                    <div class="card">
+                        <h4>🌍 Traducción</h4>
+                        <p>Multilingüe en tiempo real</p>
+                    </div>
+                    <div class="card">
+                        <h4>💻 Código</h4>
+                        <p>GitHub Copilot, Amazon Q</p>
+                    </div>
+                    <div class="card">
+                        <h4>🔍 Búsqueda</h4>
+                        <p>Semántica, no solo keywords</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 17: Ciclo de Vida FM (MEJORADO) -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="domain-label">Dominio 2: Fundamentos de IA Generativa (24%)</div>
+                <h2>Ciclo de Vida FM</h2>
+                <div class="timeline-compact">
+                    <div class="timeline-item-compact">
+                        <div class="timeline-dot-compact"></div>
+                        <div class="timeline-content-compact">
+                            <strong>1. Selección de datos</strong>
+                            <p style="font-size: 0.85rem;">Qué datos entrenarán el modelo</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item-compact">
+                        <div class="timeline-dot-compact"></div>
+                        <div class="timeline-content-compact">
+                            <strong>2. Selección del modelo</strong>
+                            <p style="font-size: 0.85rem;">Elegir arquitectura base</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item-compact">
+                        <div class="timeline-dot-compact"></div>
+                        <div class="timeline-content-compact">
+                            <strong>3. Pre-entrenamiento</strong>
+                            <p style="font-size: 0.85rem;">El paso caro (datos, energía, tiempo)</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item-compact">
+                        <div class="timeline-dot-compact"></div>
+                        <div class="timeline-content-compact">
+                            <strong>4. Fine-tuning</strong>
+                            <p style="font-size: 0.85rem;">Ajustar con tus datos específicos</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="content-box" style="margin-top: 1.5rem;">
+                    <p><strong>Realidad:</strong> No pre-entrenarás desde 0. Consumirás modelo público → fine-tune → evalúa → despliega.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 18: Ventajas y Desventajas GenAI -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="domain-label">Dominio 2: Fundamentos de IA Generativa (24%)</div>
+                <h2>Ventajas y Desventajas</h2>
+                <div class="grid-2">
+                    <!-- VENTAJAS -->
+                    <div style="background: linear-gradient(135deg, rgba(0, 255, 100, 0.08) 0%, rgba(0, 217, 255, 0.08) 100%); border: 2px solid rgba(0, 255, 100, 0.3); border-radius: 12px; padding: 1.5rem;">
+                        <h4 style="color: #00ff64; text-align: center; margin-bottom: 1.2rem; font-size: 1.2rem;">✅ VENTAJAS</h4>
+                        <ul style="margin: 0; list-style: none; padding: 0;">
+                            <li style="padding: 0.7rem; margin-bottom: 0.5rem; background: rgba(0, 255, 100, 0.1); border-left: 3px solid #00ff64; border-radius: 4px;">
+                                <strong>Adaptabilidad</strong><br><span style="font-size: 0.85rem; color: var(--text-muted);">Se ajusta a cualquier tarea</span>
+                            </li>
+                            <li style="padding: 0.7rem; margin-bottom: 0.5rem; background: rgba(0, 255, 100, 0.1); border-left: 3px solid #00ff64; border-radius: 4px;">
+                                <strong>Lenguaje natural</strong><br><span style="font-size: 0.85rem; color: var(--text-muted);">Conversacional e intuitivo</span>
+                            </li>
+                            <li style="padding: 0.7rem; margin-bottom: 0.5rem; background: rgba(0, 255, 100, 0.1); border-left: 3px solid #00ff64; border-radius: 4px;">
+                                <strong>Integración vía API</strong><br><span style="font-size: 0.85rem; color: var(--text-muted);">Fácil y rápido de integrar</span>
+                            </li>
+                            <li style="padding: 0.7rem; background: rgba(0, 255, 100, 0.1); border-left: 3px solid #00ff64; border-radius: 4px;">
+                                <strong>Desarrollo rápido</strong><br><span style="font-size: 0.85rem; color: var(--text-muted);">MVP en pocas horas</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- DESVENTAJAS -->
+                    <div style="background: linear-gradient(135deg, rgba(255, 100, 0, 0.08) 0%, rgba(255, 50, 50, 0.08) 100%); border: 2px solid rgba(255, 100, 0, 0.3); border-radius: 12px; padding: 1.5rem;">
+                        <h4 style="color: #ff6b4a; text-align: center; margin-bottom: 1.2rem; font-size: 1.2rem;">⚠️ DESVENTAJAS</h4>
+                        <ul style="margin: 0; list-style: none; padding: 0;">
+                            <li style="padding: 0.7rem; margin-bottom: 0.5rem; background: rgba(255, 100, 0, 0.1); border-left: 3px solid #ff6b4a; border-radius: 4px;">
+                                <strong>Alucinaciones</strong><br><span style="font-size: 0.85rem; color: var(--text-muted);">Inventa datos falsos</span>
+                            </li>
+                            <li style="padding: 0.7rem; margin-bottom: 0.5rem; background: rgba(255, 100, 0, 0.1); border-left: 3px solid #ff6b4a; border-radius: 4px;">
+                                <strong>Caja negra</strong><br><span style="font-size: 0.85rem; color: var(--text-muted);">Difícil explicar decisiones</span>
+                            </li>
+                            <li style="padding: 0.7rem; margin-bottom: 0.5rem; background: rgba(255, 100, 0, 0.1); border-left: 3px solid #ff6b4a; border-radius: 4px;">
+                                <strong>No determinista</strong><br><span style="font-size: 0.85rem; color: var(--text-muted);">Misma entrada → salidas diferentes</span>
+                            </li>
+                            <li style="padding: 0.7rem; background: rgba(255, 100, 0, 0.1); border-left: 3px solid #ff6b4a; border-radius: 4px;">
+                                <strong>Costos variables</strong><br><span style="font-size: 0.85rem; color: var(--text-muted);">Difícil de presupuestar</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 19: Infraestructura AWS -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="domain-label">Dominio 2: Fundamentos de IA Generativa (24%)</div>
+                <h2>Infraestructura en AWS</h2>
+                <div class="info-cards" style="grid-template-columns: 1fr 1fr;">
+                    <div class="info-card">
+                        <div class="info-icon">📦</div>
+                        <div class="info-content">
+                            <h4>Bedrock</h4>
+                            <p>APIs a múltiples modelos sin administración. El estándar para GenAI.</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">🚀</div>
+                        <div class="info-content">
+                            <h4>SageMaker</h4>
+                            <p>Plataforma completa. Training, fine-tuning, despliegue.</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">🤖</div>
+                        <div class="info-content">
+                            <h4>Amazon Q</h4>
+                            <p>Asistente GenAI para empresas. Business y Developer.</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">🎮</div>
+                        <div class="info-content">
+                            <h4>PartyRock</h4>
+                            <p>Playground gratuito. Prueba Bedrock sin AWS account.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 20: Modelos de Costo -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="domain-label">Dominio 2: Fundamentos de IA Generativa (24%)</div>
+                <h2>Modelos de Costo en AWS</h2>
+                <div class="comparison-grid">
+                    <!-- Pay-as-You-Go: Flexible, entry level -->
+                    <div class="comparison-badge" style="background: linear-gradient(135deg, rgba(0, 217, 255, 0.15), rgba(0, 217, 255, 0.05)); border: 2px solid rgba(0, 217, 255, 0.5);">
+                        <h4 style="color: var(--primary); margin-bottom: 0.8rem; font-size: 1.1rem;">💰 Pay-as-You-Go</h4>
+                        <p style="font-size: 0.9rem; font-weight: 600;">Pagas por tokens</p>
+                        <p style="font-size: 0.85rem; margin: 0.4rem 0; color: var(--text-muted);">Entrada + Salida</p>
+                        <div style="background: rgba(0, 217, 255, 0.2); color: var(--primary); padding: 0.6rem 0.8rem; border-radius: 6px; margin-top: 0.8rem; font-weight: 600; text-align: center; font-size: 0.9rem;">🔷 Flexible</div>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.8rem; font-style: italic;">Ideal para:<br>Pruebas y bajo volumen</p>
+                    </div>
+
+                    <!-- Provisioned: Predictable, volume -->
+                    <div class="comparison-badge" style="background: linear-gradient(135deg, rgba(157, 78, 221, 0.15), rgba(157, 78, 221, 0.05)); border: 2px solid rgba(157, 78, 221, 0.5);">
+                        <h4 style="color: var(--secondary); margin-bottom: 0.8rem; font-size: 1.1rem;">📊 Provisioned</h4>
+                        <p style="font-size: 0.9rem; font-weight: 600;">Capacidad reservada</p>
+                        <p style="font-size: 0.85rem; margin: 0.4rem 0; color: var(--text-muted);">Costo fijo + tokens extras</p>
+                        <div style="background: rgba(157, 78, 221, 0.2); color: var(--secondary); padding: 0.6rem 0.8rem; border-radius: 6px; margin-top: 0.8rem; font-weight: 600; text-align: center; font-size: 0.9rem;">🔹 Predecible</div>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.8rem; font-style: italic;">Ideal para:<br>Producción estable</p>
+                    </div>
+
+                    <!-- Custom: Premium, fine-tuned -->
+                    <div class="comparison-badge" style="background: linear-gradient(135deg, rgba(255, 214, 10, 0.15), rgba(255, 214, 10, 0.05)); border: 2px solid rgba(255, 214, 10, 0.5);">
+                        <h4 style="color: var(--accent); margin-bottom: 0.8rem; font-size: 1.1rem;">🎯 Custom Models</h4>
+                        <p style="font-size: 0.9rem; font-weight: 600;">Fine-tuning personalizado</p>
+                        <p style="font-size: 0.85rem; margin: 0.4rem 0; color: var(--text-muted);">Entrenamiento + hosting</p>
+                        <div style="background: rgba(255, 214, 10, 0.2); color: var(--accent); padding: 0.6rem 0.8rem; border-radius: 6px; margin-top: 0.8rem; font-weight: 600; text-align: center; font-size: 0.9rem;">🔸 Premium</div>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.8rem; font-style: italic;">Ideal para:<br>Modelos especializados</p>
+                    </div>
+                </div>
+                <div class="content-box" style="margin-top: 1.5rem; background: rgba(0, 217, 255, 0.08); border-left: 4px solid var(--primary);">
+                    <p style="margin: 0; text-align: center; font-size: 0.95rem;"><strong>💡 Estrategia:</strong> Comienza con <strong>pay-as-you-go</strong>. Escala a <strong>Provisioned</strong> cuando predecibles tus costos.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 20.5: DOMAIN 3 INTRO -->
+        <section class="slide" style="background: linear-gradient(135deg, rgba(255, 214, 10, 0.1) 0%, rgba(0, 217, 255, 0.1) 100%);">
+            <div class="slide-content domain-intro">
+                <div class="domain-icon">🎯</div>
+                <h2 class="domain-title">DOMINIO 3</h2>
+                <p class="domain-subtitle">Aplicaciones de Modelos Fundacionales</p>
+                <p class="domain-description">¿Por qué importa? Porque aquí <strong>aplicas todo lo aprendido</strong>. RAG, prompt engineering, fine-tuning. De teoría a práctica. <strong>Es el más pesado (28%).</strong></p>
+                <div class="domain-percentage">🔥 28% del Examen (El Más Grande)</div>
+            </div>
+        </section>
+
+        <!-- SLIDE 21: Elegir Modelo -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="domain-label">Dominio 3: Aplicaciones de Modelos Fundacionales (28%) ⭐</div>
+                <h2>Cómo Elegir el Modelo</h2>
+                <div class="content-box">
+                    <h4 style="text-align: center; margin-top: 0;">Criterios de Selección</h4>
+                    <ul style="column-count: 2; column-gap: 2rem; font-size: 0.95rem;">
+                        <li>Costo y presupuesto</li>
+                        <li>Modalidad (texto, imagen)</li>
+                        <li>Latencia requerida</li>
+                        <li>Multilingüe</li>
+                        <li>Tamaño del modelo</li>
+                        <li>Personalización</li>
+                        <li>Contexto disponible</li>
+                    </ul>
+                </div>
+                <div class="content-box" style="margin-top: 1.5rem;">
+                    <p style="text-align: center;"><span style="font-size: 1.15rem;">🏆</span> <strong>Regla de Oro:</strong> El modelo más pequeño y barato que resuelva tu problema.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 22: Parámetros de Inferencia (MEJORADO) -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="domain-label">Dominio 3: Aplicaciones de Modelos Fundacionales (28%)</div>
+                <h2>Parámetros de Inferencia</h2>
+                <div class="param-grid">
+                    <div class="param-card">
+                        <h4>🌡️ Temperature</h4>
+                        <p>0 = determinista</p>
+                        <p>Alto = creativo</p>
+                    </div>
+                    <div class="param-card">
+                        <h4>📍 Top-P / Top-K</h4>
+                        <p>Palabras candidatas</p>
+                        <p>Limita universo</p>
+                    </div>
+                    <div class="param-card">
+                        <h4>📏 Max Tokens</h4>
+                        <p>Longitud máxima</p>
+                        <p>De respuesta</p>
+                    </div>
+                    <div class="param-card">
+                        <h4>🛑 Stop Sequences</h4>
+                        <p>"Para aquí,</p>
+                        <p>no sigas"</p>
+                    </div>
+                </div>
+                <div class="content-box">
+                    <p><strong>Regla práctica:</strong> Código → temp baja. Copywriting → temp alta.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 23: Estrategias de Personalización -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="domain-label">Dominio 3: Aplicaciones de Modelos Fundacionales (28%)</div>
+                <h2>Personalizar un FM: 4 Estrategias</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0;">
+                    <!-- Strategy 1 -->
+                    <div style="background: linear-gradient(135deg, rgba(0, 217, 255, 0.15), rgba(157, 78, 221, 0.1)); border-left: 4px solid var(--primary); padding: 1.2rem; border-radius: 8px; animation: slideInUp 0.5s ease-out forwards; opacity: 0;" style="animation-delay: 0s;">
+                        <div style="font-size: 2rem; margin-bottom: 0.8rem;">💬</div>
+                        <h4 style="color: var(--primary); margin-bottom: 0.6rem; font-size: 1rem;">1. Prompt Engineering</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0.3rem 0;">Escribe instrucciones claras</p>
+                        <div style="margin-top: 0.8rem; padding-top: 0.8rem; border-top: 1px solid rgba(0, 217, 255, 0.2);">
+                            <span style="background: var(--primary); color: var(--darker); padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700;">💰 $0</span>
+                            <span style="color: var(--accent); font-weight: 700; margin-left: 0.5rem; font-size: 0.85rem;">⭐⭐⭐⭐</span>
+                        </div>
+                    </div>
+
+                    <!-- Strategy 2 -->
+                    <div style="background: linear-gradient(135deg, rgba(0, 217, 255, 0.15), rgba(157, 78, 221, 0.1)); border-left: 4px solid var(--secondary); padding: 1.2rem; border-radius: 8px; animation: slideInUp 0.5s ease-out forwards; opacity: 0;" style="animation-delay: 0.1s;">
+                        <div style="font-size: 2rem; margin-bottom: 0.8rem;">📚</div>
+                        <h4 style="color: var(--secondary); margin-bottom: 0.6rem; font-size: 1rem;">2. In-Context Learning</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0.3rem 0;">Proporciona ejemplos en el prompt</p>
+                        <div style="margin-top: 0.8rem; padding-top: 0.8rem; border-top: 1px solid rgba(157, 78, 221, 0.2);">
+                            <span style="background: var(--secondary); color: var(--darker); padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700;">💰 $0</span>
+                            <span style="color: var(--accent); font-weight: 700; margin-left: 0.5rem; font-size: 0.85rem;">⭐⭐⭐⭐⭐</span>
+                        </div>
+                    </div>
+
+                    <!-- Strategy 3 -->
+                    <div style="background: linear-gradient(135deg, rgba(0, 217, 255, 0.15), rgba(157, 78, 221, 0.1)); border-left: 4px solid var(--accent); padding: 1.2rem; border-radius: 8px; animation: slideInUp 0.5s ease-out forwards; opacity: 0;" style="animation-delay: 0.2s;">
+                        <div style="font-size: 2rem; margin-bottom: 0.8rem;">🔍</div>
+                        <h4 style="color: var(--accent); margin-bottom: 0.6rem; font-size: 1rem;">3. RAG</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0.3rem 0;">Busca + datos privados</p>
+                        <div style="margin-top: 0.8rem; padding-top: 0.8rem; border-top: 1px solid rgba(255, 214, 10, 0.2);">
+                            <span style="background: var(--accent); color: var(--darker); padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700;">💰 $</span>
+                            <span style="color: var(--primary); font-weight: 700; margin-left: 0.5rem; font-size: 0.85rem;">⭐⭐⭐⭐</span>
+                        </div>
+                    </div>
+
+                    <!-- Strategy 4 -->
+                    <div style="background: linear-gradient(135deg, rgba(0, 217, 255, 0.15), rgba(157, 78, 221, 0.1)); border-left: 4px solid var(--primary); padding: 1.2rem; border-radius: 8px; animation: slideInUp 0.5s ease-out forwards; opacity: 0;" style="animation-delay: 0.3s;">
+                        <div style="font-size: 2rem; margin-bottom: 0.8rem;">🎓</div>
+                        <h4 style="color: var(--primary); margin-bottom: 0.6rem; font-size: 1rem;">4. Fine-Tuning</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0.3rem 0;">Especialización total del modelo</p>
+                        <div style="margin-top: 0.8rem; padding-top: 0.8rem; border-top: 1px solid rgba(0, 217, 255, 0.2);">
+                            <span style="background: var(--primary); color: var(--darker); padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700;">💰 $$</span>
+                            <span style="color: var(--accent); font-weight: 700; margin-left: 0.5rem; font-size: 0.85rem;">⭐⭐⭐</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="content-box" style="margin-top: 1rem;">
+                    <p style="margin: 0; text-align: center; font-size: 0.9rem;"><strong>Recomendación:</strong> Intenta en orden: primero prompting, luego RAG, fine-tuning solo si realmente lo necesitas.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 24: RAG -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="domain-label">Dominio 3: Aplicaciones de Modelos Fundacionales (28%)</div>
+                <h2>RAG: Retrieval Augmented Generation</h2>
+                <div class="process-flow" style="margin: 1.5rem 0;">
+                    <div class="process-step">
+                        <div class="process-circle">1️⃣</div>
+                        <div class="process-label">Usuario pregunta</div>
+                    </div>
+                    <div class="process-arrow">→</div>
+                    <div class="process-step">
+                        <div class="process-circle">2️⃣</div>
+                        <div class="process-label">Buscar en BD</div>
+                    </div>
+                    <div class="process-arrow">→</div>
+                    <div class="process-step">
+                        <div class="process-circle">3️⃣</div>
+                        <div class="process-label">Inyectar contexto</div>
+                    </div>
+                    <div class="process-arrow">→</div>
+                    <div class="process-step">
+                        <div class="process-circle">4️⃣</div>
+                        <div class="process-label">LLM responde</div>
+                    </div>
+                </div>
+                <div class="info-cards">
+                    <div class="info-card">
+                        <div class="info-icon">✅</div>
+                        <div class="info-content">
+                            <h4>Beneficios</h4>
+                            <p>Reduce alucinaciones, usa datos privados, sin reentrenar</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">☁️</div>
+                        <div class="info-content">
+                            <h4>En AWS</h4>
+                            <p>Bedrock Knowledge Bases integra todo automáticamente</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 25: Vector DBs -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="domain-label">Dominio 3: Aplicaciones de Modelos Fundacionales (28%)</div>
+                <h2>Bases de Datos Vectoriales</h2>
+                <p style="text-align: center; color: var(--text-muted);">Para guardar embeddings y búsqueda semántica:</p>
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>🔍 OpenSearch</h4>
+                        <p>Más común para RAG</p>
+                    </div>
+                    <div class="card">
+                        <h4>🔷 Aurora PG</h4>
+                        <p>Con pgvector</p>
+                    </div>
+                    <div class="card">
+                        <h4>🐘 RDS PG</h4>
+                        <p>Alternativa simple</p>
+                    </div>
+                    <div class="card">
+                        <h4>📊 Neptune</h4>
+                        <p>Grafos + ML</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 26: Agentes -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="domain-label">Dominio 3: Aplicaciones de Modelos Fundacionales (28%)</div>
+                <h2>Agentes de IA</h2>
+                <div class="content-box">
+                    <h4 style="text-align: center;">🤖 Un Agente = </h4>
+                    <p style="text-align: center; font-size: 1.1rem;"><span class="highlight">LLM</span> + <span class="highlight">herramientas</span> + <span class="highlight">razonamiento</span> multi-paso</p>
+                </div>
+                <div class="card" style="margin-top: 1.5rem;">
+                    <h4>Agents for Amazon Bedrock</h4>
+                    <p>Orquestar tareas. Invocar APIs. Consultar bases de conocimiento.</p>
+                </div>
+                <div class="content-box">
+                    <h4 style="text-align: center; color: var(--accent);">Ejemplo:</h4>
+                    <p style="text-align: center;"><strong>Consulta inventario</strong> → <strong>Valida crédito</strong> → <strong>Genera confirmación</strong> → <strong>Envía email</strong>. Automático.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 27: Prompt Engineering Basics -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="domain-label">Dominio 3: Aplicaciones de Modelos Fundacionales (28%)</div>
+                <h2>Prompt Engineering: Fundamentos</h2>
+                <div class="content-box">
+                    <h4 style="text-align: center;">✍️ Un Buen Prompt Tiene</h4>
+                    <ul style="margin: 0;">
+                        <li><span class="highlight">Contexto:</span> quién eres, cuál es tu rol</li>
+                        <li><span class="highlight">Instrucción clara:</span> qué necesito exactamente</li>
+                        <li><span class="highlight">Ejemplos:</span> cómo debería verse la salida</li>
+                        <li><span class="highlight">Formato:</span> JSON, markdown, tabla</li>
+                    </ul>
+                </div>
+                <div class="grid-2" style="margin-top: 1.5rem;">
+                    <div class="card">
+                        <h4>❌ Negative Prompts</h4>
+                        <p>Especificar qué NO debe hacer</p>
+                    </div>
+                    <div class="card">
+                        <h4>🧠 Latent Space</h4>
+                        <p>Dos prompts similares → respuestas distintas. Normal.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 28: Técnicas -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="domain-label">Dominio 3: Aplicaciones de Modelos Fundacionales (28%)</div>
+                <h2>Técnicas de Prompt Engineering</h2>
+                <div class="comparison-grid">
+                    <div class="comparison-badge">
+                        <h4>0️⃣ Zero-Shot</h4>
+                        <p style="font-size: 0.9rem;">Pregunta directa</p>
+                        <p style="font-size: 0.85rem; margin: 0.4rem 0;">Sin ejemplos</p>
+                        <div class="comparison-badge-highlight">Rápido</div>
+                    </div>
+                    <div class="comparison-badge">
+                        <h4>1️⃣ Few-Shot</h4>
+                        <p style="font-size: 0.9rem;">Con ejemplos</p>
+                        <p style="font-size: 0.85rem; margin: 0.4rem 0;">Mucho mejor</p>
+                        <div class="comparison-badge-highlight">Efectivo</div>
+                    </div>
+                    <div class="comparison-badge">
+                        <h4>🧩 Chain-of-Thought</h4>
+                        <p style="font-size: 0.9rem;">Razonamiento paso a paso</p>
+                        <p style="font-size: 0.85rem; margin: 0.4rem 0;">Tareas complejas</p>
+                        <div class="comparison-badge-highlight">Potente</div>
+                    </div>
+                </div>
+                <div class="content-box" style="margin-top: 1.5rem;">
+                    <p style="margin: 0; text-align: center;"><strong>Mantra:</strong> Sé específico, conciso, e <span class="highlight">itera</span> probando múltiples versiones.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 29: Riesgos -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="domain-label">Dominio 3: Aplicaciones de Modelos Fundacionales (28%)</div>
+                <h2>Riesgos en Prompt Engineering</h2>
+                <div class="grid-2">
+                    <div class="card" style="border-left-color: var(--accent);">
+                        <h4>🔓 Injection</h4>
+                        <p>Atacantes insertan instrucciones maliciosas</p>
+                    </div>
+                    <div class="card" style="border-left-color: var(--accent);">
+                        <h4>🚪 Jailbreaking</h4>
+                        <p>Ignorar restricciones de seguridad</p>
+                    </div>
+                    <div class="card" style="border-left-color: var(--accent);">
+                        <h4>🎯 Hijacking</h4>
+                        <p>Redirigir la conversación</p>
+                    </div>
+                    <div class="card" style="border-left-color: var(--accent);">
+                        <h4>📤 Exposure</h4>
+                        <p>Filtrar información sensible</p>
+                    </div>
+                </div>
+                <div class="content-box">
+                    <p><strong>Mitigación:</strong> Guardrails • Validación input/output • Mínimo privilegio • Auditoría</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 30: Fine-Tuning Métodos -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="domain-label">Dominio 3: Aplicaciones de Modelos Fundacionales (28%)</div>
+                <h2>Fine-Tuning: Métodos</h2>
+                <div class="timeline-compact">
+                    <div class="timeline-item-compact">
+                        <div class="timeline-dot-compact"></div>
+                        <div class="timeline-content-compact">
+                            <strong>Instruction Tuning:</strong> Seguir instrucciones específicas</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item-compact">
+                        <div class="timeline-dot-compact"></div>
+                        <div class="timeline-content-compact">
+                            <strong>Domain Adaptation:</strong> Especializarse en tu industria</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item-compact">
+                        <div class="timeline-dot-compact"></div>
+                        <div class="timeline-content-compact">
+                            <strong>Transfer Learning:</strong> Aprovechar conocimiento previo</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item-compact">
+                        <div class="timeline-dot-compact"></div>
+                        <div class="timeline-content-compact">
+                            <strong>RLHF:</strong> Alinear con preferencias humanas (ChatGPT)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 31: Preparación de Datos -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="domain-label">Dominio 3: Aplicaciones de Modelos Fundacionales (28%)</div>
+                <h2>Preparación de Datos para Fine-Tuning</h2>
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>🎯 Cantidad</h4>
+                        <ul style="margin: 0; font-size: 0.9rem;">
+                            <li>Calidad > cantidad</li>
+                            <li>500-1000 ejemplos min</li>
+                            <li>Representativos</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>🏛️ Gobierno</h4>
+                        <ul style="margin: 0; font-size: 0.9rem;">
+                            <li>Origen de datos</li>
+                            <li>Etiquetado consistente</li>
+                            <li>Balance entre clases</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 32: Evaluación -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="domain-label">Dominio 3: Aplicaciones de Modelos Fundacionales (28%)</div>
+                <h2>Evaluación de Foundation Models</h2>
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>👨‍⚖️ Humana</h4>
+                        <p>Revisores expertos opinan</p>
+                    </div>
+                    <div class="card">
+                        <h4>📊 Benchmarks</h4>
+                        <p>Datasets estándar (SQuAD, GLUE)</p>
+                    </div>
+                    <div class="card">
+                        <h4>📈 Automáticas</h4>
+                        <p>ROUGE, BLEU, BERTScore</p>
+                    </div>
+                    <div class="card">
+                        <h4>⚙️ Bedrock Eval</h4>
+                        <p>Herramienta gestionada</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 32.5: DOMAIN 4 INTRO -->
+        <section class="slide" style="background: linear-gradient(135deg, rgba(157, 78, 221, 0.15) 0%, rgba(255, 214, 10, 0.05) 100%);">
+            <div class="slide-content domain-intro">
+                <div class="domain-icon">⚖️</div>
+                <h2 class="domain-title">DOMINIO 4</h2>
+                <p class="domain-subtitle">IA Responsable</p>
+                <p class="domain-description">¿Por qué importa? Porque <strong>el poder conlleva responsabilidad</strong>. Sesgo, fairness, ética, explicabilidad. Los modelos pueden perpetuar discriminación si no eres cuidadoso.</p>
+                <div class="domain-percentage">⚖️ 14% del Examen</div>
+            </div>
+        </section>
+
+        <!-- SLIDE 33: Principios IA Responsable -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="domain-label">Dominio 4: IA Responsable (14%)</div>
+                <h2>Principios de IA Responsable</h2>
+                <div class="grid-3">
+                    <div class="card">
+                        <h4>⚖️ Fairness</h4>
+                        <p>Sin discriminación</p>
+                    </div>
+                    <div class="card">
+                        <h4>👥 Inclusivity</h4>
+                        <p>Funcione para todos</p>
+                    </div>
+                    <div class="card">
+                        <h4>💪 Robustness</h4>
+                        <p>Resista manipulación</p>
+                    </div>
+                    <div class="card">
+                        <h4>🛡️ Safety</h4>
+                        <p>Sin daño</p>
+                    </div>
+                    <div class="card">
+                        <h4>✅ Veracity</h4>
+                        <p>Veraz, menos alucinaciones</p>
+                    </div>
+                    <div class="card">
+                        <h4>🔐 Privacy</h4>
+                        <p>Proteger datos personales</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 34: Herramientas AWS IA Responsable -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="domain-label">Dominio 4: IA Responsable (14%)</div>
+                <h2>Herramientas AWS para IA Responsable</h2>
+                <div class="info-cards">
+                    <div class="info-card">
+                        <div class="info-icon">🛡️</div>
+                        <div class="info-content">
+                            <h4>Guardrails for Bedrock</h4>
+                            <p>Filtra contenido dañino, PII, temas prohibidos en tiempo real</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">🔍</div>
+                        <div class="info-content">
+                            <h4>SageMaker Clarify</h4>
+                            <p>Detecta sesgo e interpreta decisiones del modelo</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">📊</div>
+                        <div class="info-content">
+                            <h4>Model Monitor</h4>
+                            <p>Monitorea degradación de modelo en producción</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">👥</div>
+                        <div class="info-content">
+                            <h4>Amazon A2I</h4>
+                            <p>Flujos de revisión humana para predicciones dudosas</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="content-box" style="margin-top: 1rem;">
+                    <p style="margin: 0; text-align: center; font-size: 0.9rem;"><strong>Documentación:</strong> Model Cards describen capacidades, limitaciones y datos de entrenamiento</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 35: Sesgo y Riesgos -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="domain-label">Dominio 4: IA Responsable (14%)</div>
+                <h2>Riesgos Técnicos y Legales</h2>
+
+                <!-- Technical Risks -->
+                <h4 style="color: var(--primary); margin-top: 1.5rem; margin-bottom: 1rem;">🔴 RIESGOS TÉCNICOS</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+                    <div style="background: linear-gradient(135deg, rgba(255, 100, 100, 0.1) 0%, rgba(255, 150, 100, 0.05) 100%); border: 2px solid rgba(255, 100, 100, 0.3); border-radius: 12px; padding: 1.2rem;">
+                        <h4 style="color: #ff6464; margin-bottom: 0.6rem;">📊 Overfitting</h4>
+                        <p style="font-size: 0.9rem; margin: 0;">El modelo memoriza datos de entrenamiento y falla con datos nuevos.</p>
+                        <div style="background: rgba(255, 100, 100, 0.15); padding: 0.6rem; border-radius: 6px; margin-top: 0.8rem; font-size: 0.85rem; color: var(--text-muted);">
+                            ✓ Cross-validation • Regularización
+                        </div>
+                    </div>
+                    <div style="background: linear-gradient(135deg, rgba(255, 150, 0, 0.1) 0%, rgba(255, 200, 0, 0.05) 100%); border: 2px solid rgba(255, 150, 0, 0.3); border-radius: 12px; padding: 1.2rem;">
+                        <h4 style="color: #ff9600; margin-bottom: 0.6rem;">📉 Underfitting</h4>
+                        <p style="font-size: 0.9rem; margin: 0;">Modelo demasiado simple, no captura patrones importantes.</p>
+                        <div style="background: rgba(255, 150, 0, 0.15); padding: 0.6rem; border-radius: 6px; margin-top: 0.8rem; font-size: 0.85rem; color: var(--text-muted);">
+                            ✓ Datos más complejos • Modelos más grandes
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Business Risks -->
+                <h4 style="color: var(--accent); margin-bottom: 1rem;">🟡 RIESGOS DE NEGOCIO</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div style="background: linear-gradient(135deg, rgba(0, 200, 100, 0.1) 0%, rgba(0, 217, 255, 0.05) 100%); border: 2px solid rgba(0, 200, 100, 0.3); border-radius: 12px; padding: 1.2rem;">
+                        <h4 style="color: #00c864; margin-bottom: 0.6rem;">🎯 Sesgo en Datos</h4>
+                        <p style="font-size: 0.9rem; margin: 0;">Datos históricos sesgados crean modelos discriminatorios.</p>
+                        <div style="background: rgba(0, 200, 100, 0.15); padding: 0.6rem; border-radius: 6px; margin-top: 0.8rem; font-size: 0.85rem; color: var(--text-muted);">
+                            ✓ Diversidad • Auditorías continuas
+                        </div>
+                    </div>
+                    <div style="background: linear-gradient(135deg, rgba(200, 100, 200, 0.1) 0%, rgba(157, 78, 221, 0.05) 100%); border: 2px solid rgba(200, 100, 200, 0.3); border-radius: 12px; padding: 1.2rem;">
+                        <h4 style="color: #c864ff; margin-bottom: 0.6rem;">⚖️ Legales</h4>
+                        <p style="font-size: 0.9rem; margin: 0;">IP, privacidad, discriminación, cumplimiento.</p>
+                        <div style="background: rgba(200, 100, 200, 0.15); padding: 0.6rem; border-radius: 6px; margin-top: 0.8rem; font-size: 0.85rem; color: var(--text-muted);">
+                            ✓ Documentación • Gobernanza clara
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 35.5: DOMAIN 5 INTRO -->
+        <section class="slide" style="background: linear-gradient(135deg, rgba(0, 217, 255, 0.15) 0%, rgba(157, 78, 221, 0.1) 100%);">
+            <div class="slide-content domain-intro">
+                <div class="domain-icon">🔒</div>
+                <h2 class="domain-title">DOMINIO 5</h2>
+                <p class="domain-subtitle">Seguridad, Cumplimiento y Gobierno</p>
+                <p class="domain-description">¿Por qué importa? Porque <strong>los datos son oro</strong> y deben protegerse. IAM, encriptación, auditoría, cumplimiento. En el mundo real, esto es crítico.</p>
+                <div class="domain-percentage">🔒 14% del Examen</div>
+            </div>
+        </section>
+
+        <!-- SLIDE 36: Seguridad en AWS -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="domain-label">Dominio 5: Seguridad, Cumplimiento y Gobierno (14%)</div>
+                <h2>Seguridad en AWS</h2>
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>🔑 IAM</h4>
+                        <p>Roles, políticas, mínimo privilegio</p>
+                    </div>
+                    <div class="card">
+                        <h4>🔐 KMS</h4>
+                        <p>Cifrado en reposo</p>
+                    </div>
+                    <div class="card">
+                        <h4>🔒 TLS</h4>
+                        <p>Cifrado en tránsito. Siempre HTTPS.</p>
+                    </div>
+                    <div class="card">
+                        <h4>🛣️ PrivateLink</h4>
+                        <p>Conectividad privada sin internet</p>
+                    </div>
+                    <div class="card">
+                        <h4>🔍 Macie</h4>
+                        <p>Descubrimiento automático de PII</p>
+                    </div>
+                    <div class="card">
+                        <h4>🗝️ Secrets Manager</h4>
+                        <p>Gestión segura de credenciales</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 37: Gobierno y Cumplimiento -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="domain-label">Dominio 5: Seguridad, Cumplimiento y Gobierno (14%)</div>
+                <h2>Gobierno y Cumplimiento</h2>
+                <div class="timeline-compact">
+                    <div class="timeline-item-compact">
+                        <div class="timeline-dot-compact"></div>
+                        <div class="timeline-content-compact">
+                            <strong>Config:</strong> Auditoría de configuración
+                        </div>
+                    </div>
+                    <div class="timeline-item-compact">
+                        <div class="timeline-dot-compact"></div>
+                        <div class="timeline-content-compact">
+                            <strong>Inspector:</strong> Escaneo de vulnerabilidades
+                        </div>
+                    </div>
+                    <div class="timeline-item-compact">
+                        <div class="timeline-dot-compact"></div>
+                        <div class="timeline-content-compact">
+                            <strong>Audit Manager:</strong> Automatizar auditorías
+                        </div>
+                    </div>
+                    <div class="timeline-item-compact">
+                        <div class="timeline-dot-compact"></div>
+                        <div class="timeline-content-compact">
+                            <strong>CloudTrail:</strong> Registro de APIs. Quién, qué, cuándo.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 38: Gobierno de Datos -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="domain-label">Dominio 5: Seguridad, Cumplimiento y Gobierno (14%)</div>
+                <h2>Gobierno de Datos y Linaje</h2>
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>🔗 Data Lineage</h4>
+                        <p>Rastrear origen, transformaciones</p>
+                    </div>
+                    <div class="card">
+                        <h4>📚 Data Cataloging</h4>
+                        <p>AWS Glue. Inventario de datos.</p>
+                    </div>
+                    <div class="card">
+                        <h4>📋 Model Cards</h4>
+                        <p>Documentación estandarizada</p>
+                    </div>
+                    <div class="card">
+                        <h4>🎯 Security Matrix</h4>
+                        <p>5 escenarios de seguridad para GenAI</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 38.5: SEPARATOR - De Técnica a Carrera -->
+        <section class="slide" style="background: linear-gradient(135deg, rgba(157, 78, 221, 0.2) 0%, rgba(0, 217, 255, 0.1) 50%, rgba(255, 214, 10, 0.05) 100%); display: flex; align-items: center; justify-content: center;">
+            <div class="slide-content" style="text-align: center; max-width: 800px;">
+                <div style="margin-bottom: 2rem; animation: fadeIn 1s ease-out forwards;">
+                    <div style="font-size: 3.5rem; margin-bottom: 1.5rem; animation: float 3s ease-in-out infinite;">
+                        🚀
+                    </div>
+                    <h1 style="font-size: 2.8rem; margin-bottom: 1rem; color: transparent; background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">Ya Dominaste la Teoría</h1>
+                </div>
+
+                <div style="margin: 2rem 0; display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; animation: slideInUp 0.8s ease-out 0.3s forwards; opacity: 0;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">✅</div>
+                        <p style="color: var(--text-muted); font-size: 0.95rem;">Conceptos técnicos</p>
+                    </div>
+                    <div style="font-size: 1.5rem; color: var(--primary); align-self: center;">→</div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">💼</div>
+                        <p style="color: var(--text-muted); font-size: 0.95rem;">Impacto en carrera</p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 2.5rem; padding: 1.5rem; background: rgba(0, 217, 255, 0.1); border-left: 4px solid var(--primary); border-radius: 8px; animation: slideInUp 0.8s ease-out 0.5s forwards; opacity: 0;">
+                    <p style="margin: 0; font-size: 1.1rem; color: var(--primary); font-weight: 600;">Ahora viene la parte más importante:</p>
+                    <p style="margin: 0.8rem 0 0 0; font-size: 0.95rem; color: var(--text-light);">Convertir ese conocimiento en <strong>proyectos reales</strong> y <strong>experiencia</strong></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 39: La Certificación No Es Destino -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2>La Certificación No Es El Destino</h2>
+                <div class="content-box">
+                    <p>Una certificación sola no te consigue empleo. Cualquiera compra el examen ($100) y memoriza.</p>
+                </div>
+                <div class="grid-2" style="margin-top: 1.5rem;">
+                    <div class="card">
+                        <h4>🎯 Qué SÍ hace</h4>
+                        <p>Te pone en el radar. <span class="highlight">Filtro inicial</span>, no la meta.</p>
+                    </div>
+                    <div class="card">
+                        <h4>💼 Qué te contratan</h4>
+                        <p>Tu <span class="highlight">experiencia.</span> Proyectos reales.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 40: Links Útiles -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2>Links Útiles</h2>
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>📖 Documentación</h4>
+                        <p><a href="https://aws.amazon.com/es/certification/certified-ai-practitioner/" style="color: var(--primary); text-decoration: underline;">aws.amazon.com/certification/certified-ai-practitioner/</a></p>
+                    </div>
+                    <div class="card">
+                        <h4>🎓 Skill Builder</h4>
+                        <p><a href="https://skillbuilder.aws/search?searchText=aif" style="color: var(--primary); text-decoration: underline;">skillbuilder.aws (busca: AIF)</a></p>
+                    </div>
+                    <div class="card">
+                        <h4>🎬 Udemy</h4>
+                        <p><a href="https://www.udemy.com/courses/search/?src=ukw&q=aws%20certified%20ai%20practitioner" style="color: var(--primary); text-decoration: underline;">Cursos AWS AI Practitioner</a></p>
+                    </div>
+                    <div class="card">
+                        <h4>📺 YouTube</h4>
+                        <p><a href="https://www.youtube.com/watch?v=WwcYjjtBLDo" style="color: var(--primary); text-decoration: underline;">Video de preparación</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 41: Entrevista -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 style="color: var(--primary); margin-bottom: 0.5rem;">La Entrevista Te Delata</h2>
+                <p style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 1.5rem;">Separa quien memorizó de quien HA USADO la tecnología.</p>
+
+                <!-- The Question -->
+                <div style="background: linear-gradient(135deg, rgba(0, 217, 255, 0.15), rgba(157, 78, 221, 0.1)); border-left: 4px solid var(--primary); padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+                    <p style="margin: 0; font-size: 1rem; color: var(--text-light);">
+                        💬 <strong>"Cuéntame de un proyecto donde usaste</strong><br>
+                        <strong>Bedrock / RAG / SageMaker"</strong>
+                    </p>
+                </div>
+
+                <!-- Two Responses -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+                    <!-- FAKE RESPONSE -->
+                    <div style="background: linear-gradient(135deg, rgba(255, 100, 100, 0.12) 0%, rgba(255, 150, 100, 0.08) 100%); border: 2px solid rgba(255, 100, 100, 0.4); border-radius: 12px; padding: 1.3rem; position: relative; overflow: hidden;">
+                        <div style="position: absolute; top: 0; right: 0; width: 40px; height: 40px; background: rgba(255, 100, 100, 0.2); border-radius: 0 12px 0 20px;"></div>
+                        <h4 style="color: #ff6464; margin-bottom: 1rem; margin-top: 0;">❌ Respuesta Fake</h4>
+                        <ul style="margin: 0; list-style: none; padding: 0;">
+                            <li style="padding: 0.4rem 0; color: var(--text-muted);">• "Eh, vi tutoriales en YouTube"</li>
+                            <li style="padding: 0.4rem 0; color: var(--text-muted);">• Conocimiento superficial</li>
+                            <li style="padding: 0.4rem 0; color: var(--text-muted);">• Se nota en 30 segundos</li>
+                        </ul>
+                        <div style="background: rgba(255, 100, 100, 0.15); margin-top: 1rem; padding: 0.8rem; border-radius: 6px; font-size: 0.85rem; text-align: center; color: #ff6464; font-weight: 600;">
+                            ⏸️ Entrevista terminada aquí
+                        </div>
+                    </div>
+
+                    <!-- REAL RESPONSE -->
+                    <div style="background: linear-gradient(135deg, rgba(0, 200, 100, 0.12) 0%, rgba(0, 217, 255, 0.08) 100%); border: 2px solid rgba(0, 200, 100, 0.4); border-radius: 12px; padding: 1.3rem; position: relative; overflow: hidden;">
+                        <div style="position: absolute; top: 0; right: 0; width: 40px; height: 40px; background: rgba(0, 200, 100, 0.2); border-radius: 0 12px 0 20px;"></div>
+                        <h4 style="color: #00c864; margin-bottom: 1rem; margin-top: 0;">✅ Respuesta Real</h4>
+                        <ul style="margin: 0; list-style: none; padding: 0;">
+                            <li style="padding: 0.4rem 0; color: var(--text-muted);">• "Construí un RAG para..."</li>
+                            <li style="padding: 0.4rem 0; color: var(--text-muted);">• Problema concreto que resolvió</li>
+                            <li style="padding: 0.4rem 0; color: var(--text-muted);">• Decisiones técnicas tomadas</li>
+                        </ul>
+                        <div style="background: rgba(0, 200, 100, 0.15); margin-top: 1rem; padding: 0.8rem; border-radius: 6px; font-size: 0.85rem; text-align: center; color: #00c864; font-weight: 600;">
+                            ✨ Conversación profunda comienza
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STAR Framework -->
+                <div style="background: rgba(0, 217, 255, 0.08); border: 1px solid rgba(0, 217, 255, 0.3); border-radius: 8px; padding: 1.2rem; text-align: center;">
+                    <p style="margin: 0; font-weight: 600; color: var(--primary);">Framework STAR</p>
+                    <p style="margin: 0.4rem 0 0; font-size: 0.95rem; color: var(--text-muted);">
+                        <strong>S</strong>ituación → <strong>T</strong>area → <strong>A</strong>cción → <strong>R</strong>esultado
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 42: Tu CV Digital -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 style="margin-bottom: 0.5rem;">Tu Verdadero CV</h2>
+                <p style="color: var(--text-muted); margin-bottom: 1.5rem; text-align: center;">No es el documento, es lo que demuestras que puedes hacer</p>
+
+                <!-- Tier 1: Most Important -->
+                <h4 style="color: var(--primary); margin-bottom: 1rem; text-align: center; text-transform: uppercase; letter-spacing: 1px; font-size: 0.95rem;">🎯 Plataforma Principal</h4>
+                <div style="background: linear-gradient(135deg, rgba(0, 217, 255, 0.15) 0%, rgba(0, 217, 255, 0.05) 100%); border: 2px solid rgba(0, 217, 255, 0.4); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem;">
+                    <div style="display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; align-items: start;">
+                        <div style="font-size: 2.5rem; line-height: 1;">🐙</div>
+                        <div>
+                            <h4 style="color: var(--primary); margin: 0 0 0.6rem; font-size: 1.15rem;">GitHub: Tu Portafolio</h4>
+                            <ul style="margin: 0; list-style: none; padding: 0; font-size: 0.95rem;">
+                                <li style="padding: 0.3rem 0;">✓ Chatbot RAG con contexto real</li>
+                                <li style="padding: 0.3rem 0;">✓ Clasificador SageMaker + Pipeline</li>
+                                <li style="padding: 0.3rem 0;">✓ READMEs detallados y profesionales</li>
+                                <li style="padding: 0.3rem 0;">✓ Código limpio y documentado</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tier 2: Secondary -->
+                <h4 style="color: var(--accent); margin-bottom: 1rem; text-align: center; text-transform: uppercase; letter-spacing: 1px; font-size: 0.95rem;">📢 Presencia Online</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+                    <!-- LinkedIn -->
+                    <div style="background: linear-gradient(135deg, rgba(157, 78, 221, 0.12) 0%, rgba(157, 78, 221, 0.05) 100%); border-left: 4px solid var(--secondary); border-radius: 8px; padding: 1.2rem;">
+                        <h4 style="color: var(--secondary); margin: 0 0 0.6rem; font-size: 1.05rem;">💼 LinkedIn</h4>
+                        <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">
+                            Activo • Publica artículos técnicos • Comparte aprendizajes • Sé visible
+                        </p>
+                    </div>
+
+                    <!-- Tech Communities -->
+                    <div style="background: linear-gradient(135deg, rgba(255, 214, 10, 0.12) 0%, rgba(255, 214, 10, 0.05) 100%); border-left: 4px solid var(--accent); border-radius: 8px; padding: 1.2rem;">
+                        <h4 style="color: var(--accent); margin: 0 0 0.6rem; font-size: 1.05rem;">🌐 Dev.to / Medium</h4>
+                        <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">
+                            Comparte tutoriales • Casos de uso • Aprendizajes • Construye audiencia
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Tier 3: Community -->
+                <h4 style="color: #00ff64; margin-bottom: 1rem; text-align: center; text-transform: uppercase; letter-spacing: 1px; font-size: 0.95rem;">🤝 Comunidad & Eventos</h4>
+                <div style="background: linear-gradient(135deg, rgba(0, 255, 100, 0.12) 0%, rgba(0, 255, 100, 0.05) 100%); border-left: 4px solid #00ff64; border-radius: 8px; padding: 1.2rem;">
+                    <p style="margin: 0; color: var(--text-light);">
+                        <strong>AWS User Groups</strong> • <strong>Community Builders</strong> • <strong>Hackathons locales</strong> • <strong>Meetups técnicos</strong> • Habla en conferencias
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 43: El Camino -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 style="margin-bottom: 2rem;">El Camino: Simple pero No Fácil</h2>
+
+                <!-- Enhanced Flow Steps -->
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 2rem;">
+                    <!-- Step 1 -->
+                    <div style="flex: 1; text-align: center;">
+                        <div style="width: 90px; height: 90px; margin: 0 auto 1rem; background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; font-weight: 700; color: var(--darker); box-shadow: 0 8px 24px rgba(0, 217, 255, 0.3), inset 0 -2px 8px rgba(0, 0, 0, 0.2); border: 3px solid rgba(255, 255, 255, 0.2);">
+                            1️⃣
+                        </div>
+                        <h4 style="color: var(--primary); margin: 0 0 0.4rem; font-size: 1.1rem;">Certifícate</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">Domina el examen</p>
+                    </div>
+
+                    <!-- Arrow -->
+                    <div style="color: var(--text-muted); font-size: 1.5rem; margin-top: 2rem;">→</div>
+
+                    <!-- Step 2 -->
+                    <div style="flex: 1; text-align: center;">
+                        <div style="width: 90px; height: 90px; margin: 0 auto 1rem; background: linear-gradient(135deg, var(--secondary), var(--accent)); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; font-weight: 700; color: var(--darker); box-shadow: 0 8px 24px rgba(157, 78, 221, 0.3), inset 0 -2px 8px rgba(0, 0, 0, 0.2); border: 3px solid rgba(255, 255, 255, 0.2);">
+                            2️⃣
+                        </div>
+                        <h4 style="color: var(--secondary); margin: 0 0 0.4rem; font-size: 1.1rem;">Construye</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">Crea proyectos reales</p>
+                    </div>
+
+                    <!-- Arrow -->
+                    <div style="color: var(--text-muted); font-size: 1.5rem; margin-top: 2rem;">→</div>
+
+                    <!-- Step 3 -->
+                    <div style="flex: 1; text-align: center;">
+                        <div style="width: 90px; height: 90px; margin: 0 auto 1rem; background: linear-gradient(135deg, var(--accent), #00ff64); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; font-weight: 700; color: var(--darker); box-shadow: 0 8px 24px rgba(255, 214, 10, 0.3), inset 0 -2px 8px rgba(0, 0, 0, 0.2); border: 3px solid rgba(255, 255, 255, 0.2);">
+                            3️⃣
+                        </div>
+                        <h4 style="color: var(--accent); margin: 0 0 0.4rem; font-size: 1.1rem;">Publica</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">Muestra tu trabajo</p>
+                    </div>
+
+                    <!-- Arrow -->
+                    <div style="color: var(--text-muted); font-size: 1.5rem; margin-top: 2rem;">→</div>
+
+                    <!-- Step 4 -->
+                    <div style="flex: 1; text-align: center;">
+                        <div style="width: 90px; height: 90px; margin: 0 auto 1rem; background: linear-gradient(135deg, #00ff64, var(--primary)); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; font-weight: 700; color: var(--darker); box-shadow: 0 8px 24px rgba(0, 255, 100, 0.3), inset 0 -2px 8px rgba(0, 0, 0, 0.2); border: 3px solid rgba(255, 255, 255, 0.2);">
+                            4️⃣
+                        </div>
+                        <h4 style="color: #00ff64; margin: 0 0 0.4rem; font-size: 1.1rem;">Entrevista</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">Consigue el trabajo</p>
+                    </div>
+                </div>
+
+                <!-- Inspirational Message -->
+                <div style="background: linear-gradient(135deg, rgba(0, 255, 100, 0.1) 0%, rgba(0, 217, 255, 0.1) 100%); border: 2px solid rgba(0, 255, 100, 0.3); border-radius: 12px; padding: 1.8rem; text-align: center;">
+                    <p style="font-size: 1.25rem; color: var(--text-light); margin: 0; line-height: 1.6; font-weight: 500;">
+                        La única constante es el <strong style="color: var(--primary);">trabajo duro sostenido</strong>
+                    </p>
+                    <p style="font-size: 1rem; color: var(--text-muted); margin: 1rem 0 0; font-style: italic;">
+                        Si esto te apasiona, trabaja para conseguirlo. No esperes oportunidades, crealас.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 44: Cierre -->
+        <section class="slide">
+            <div class="slide-content" style="text-align: center; display: flex; flex-direction: column; justify-content: center; padding: 2rem;">
+                <!-- Main Quote -->
+                <div style="margin-bottom: 2.5rem;">
+                    <h1 style="font-size: 3.8rem; line-height: 1.15; margin: 0; color: var(--text-light); font-weight: 700;">
+                        Que cuando llegue<br>
+                        <span style="color: var(--primary);">la suerte</span><br>
+                        los encuentre<br>
+                        <span style="color: var(--primary);">trabajando</span>
+                    </h1>
+                </div>
+
+                <!-- Core Message -->
+                <div style="background: rgba(0, 217, 255, 0.05); border-left: 3px solid var(--primary); padding: 2rem; margin-bottom: 2.5rem; border-radius: 8px;">
+                    <p style="font-size: 1.25rem; color: var(--text-light); margin: 0; line-height: 1.8;">
+                        Este examen no es el destino.<br>
+                        <strong>Es el comienzo.</strong>
+                    </p>
+                    <p style="font-size: 1rem; color: var(--text-muted); margin: 1.5rem 0 0; line-height: 1.6;">
+                        Demuestra que entiendes IA.<br>
+                        Construye proyectos reales en AWS.<br>
+                        Sé el candidato que todos buscan.
+                    </p>
+                </div>
+
+                <!-- CTA Buttons - Elegant -->
+                <div style="display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2.5rem;">
+                    <a href="https://aws.amazon.com/es/certification/certified-ai-practitioner/" target="_blank" style="display: inline-block; background: var(--primary); color: var(--darker); padding: 1rem 2.5rem; border-radius: 8px; text-decoration: none; font-family: 'Orbitron', monospace; font-size: 0.95rem; font-weight: 700; cursor: pointer; transition: all 0.3s ease; border: none; box-shadow: 0 4px 20px rgba(0, 217, 255, 0.3);">
+                        TOMA EL EXAMEN
+                    </a>
+                    <a href="https://skillbuilder.aws/search?searchText=aif" target="_blank" style="display: inline-block; background: transparent; color: var(--primary); padding: 1rem 2.5rem; border: 2px solid var(--primary); border-radius: 8px; text-decoration: none; font-family: 'Orbitron', monospace; font-size: 0.95rem; font-weight: 700; cursor: pointer; transition: all 0.3s ease;">
+                        PRACTICA AHORA
+                    </a>
+                </div>
+
+                <!-- Bottom Quote -->
+                <p style="font-size: 1rem; color: var(--text-muted); margin: 0; font-style: italic;">
+                    "La única constante es el trabajo duro sostenido."
+                </p>
+                <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 1.5rem; margin-bottom: 0; font-weight: 500;">
+                    ¿Estás listo? 🚀
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Navigation -->
+    <div class="navbar">
+        <button class="navbar-button" onclick="scrollToSlide(0)">🏠 Inicio</button>
+        <button class="navbar-button" onclick="scrollToSlide(2)">👤 Experiencia</button>
+        <button class="navbar-button" onclick="scrollToSlide(6)">📚 Dominios</button>
+        <button class="navbar-button" onclick="scrollToSlide(7)">🧠 Dom 1</button>
+        <button class="navbar-button" onclick="scrollToSlide(14)">⚡ Dom 2</button>
+        <button class="navbar-button" onclick="scrollToSlide(22)">🎯 Dom 3</button>
+        <button class="navbar-button" onclick="scrollToSlide(35)">⚖️ Dom 4</button>
+        <button class="navbar-button" onclick="scrollToSlide(39)">🔒 Dom 5</button>
+        <button class="navbar-button" onclick="scrollToSlide(49)">🎓 Cierre</button>
+    </div>
+
+    <div class="slide-counter">
+        <span id="slide-count">Slide 1 / 50</span>
+    </div>
+
+    <script>
+        // ========================================
+        // === GSAP ANIMATION SYSTEM ===
+        // ========================================
+
+        // 1. REGISTER PLUGINS
+        console.log('🎬 Iniciando GSAP setup...');
+        console.log('gsap:', typeof gsap !== 'undefined' ? '✓ Disponible' : '✗ NO disponible');
+        console.log('ScrollTrigger:', typeof ScrollTrigger !== 'undefined' ? '✓ Disponible' : '✗ NO disponible');
+
+        gsap.registerPlugin(ScrollTrigger, CustomEase);
+
+        // Activate CSS overrides
+        document.body.classList.add('gsap-ready');
+        console.log('✓ CSS overrides activadas (gsap-ready class)');
+
+        // 2. DEFINE CUSTOM EASE CURVES
+        CustomEase.create("slideReveal", "M0,0 C0.16,1 0.3,1 1,1");
+
+        // 3. GET SLIDES
+        const slides = document.querySelectorAll('.slide');
+        const presentationEl = document.querySelector('.presentation');
+        console.log(`✓ Encontrados ${slides.length} slides`);
+        console.log('✓ Elemento .presentation:', presentationEl ? '✓ Encontrado' : '✗ NO encontrado');
+
+        // 4. SETUP SCROLLER PROXY
+        ScrollTrigger.scrollerProxy(presentationEl, {
+            scrollTop(value) {
+                if (arguments.length) { presentationEl.scrollTop = value; }
+                return presentationEl.scrollTop;
+            },
+            getBoundingClientRect() {
+                return presentationEl.getBoundingClientRect();
+            },
+            pinType: "transform"
+        });
+
+        presentationEl.addEventListener('scroll', ScrollTrigger.update);
+
+        // ========================================
+        // === ANIMATION FUNCTION ===
+        // ========================================
+
+        function animateSlideOnEnter(slideEl) {
+            const slideIndex = Array.from(slides).indexOf(slideEl);
+
+            // Get all animatable elements
+            const heading = slideEl.querySelector('h2');
+            const domainLabel = slideEl.querySelector('.domain-label');
+            const domainIcon = slideEl.querySelector('.domain-icon');
+            const domainTitle = slideEl.querySelector('.domain-title');
+            const domainSubtitle = slideEl.querySelector('.domain-subtitle');
+            const domainDescription = slideEl.querySelector('.domain-description');
+            const domainPercentage = slideEl.querySelector('.domain-percentage');
+            const cards = slideEl.querySelectorAll('.card');
+            const infoCards = slideEl.querySelectorAll('.info-card');
+            const timelineItems = slideEl.querySelectorAll('.timeline-item-compact');
+            const checklistItems = slideEl.querySelectorAll('.checklist-item');
+            const badges = slideEl.querySelectorAll('.comparison-badge');
+            const statBoxes = slideEl.querySelectorAll('.stat-box');
+            const contentBoxes = slideEl.querySelectorAll('.content-box');
+            const bars = slideEl.querySelectorAll('.bar');
+            const h1s = slideEl.querySelectorAll('h1');
+            const buttons = slideEl.querySelectorAll('a[href], .btn');
+            const universityCards = slideEl.querySelectorAll('.university-card');
+            const processCircles = slideEl.querySelectorAll('.process-circle');
+            const processArrows = slideEl.querySelectorAll('.process-arrow');
+
+            // Debug: log slide index and elements found
+            if (slideIndex === 8 || slideIndex === 10) {
+                console.log(`📍 Slide ${slideIndex}: heading=${!!heading}, infoCards=${infoCards.length}, badges=${badges.length}, content=${!!slideEl.querySelector('.slide-content')}`);
+                if (slideIndex === 10) {
+                    const sc = slideEl.querySelector('.slide-content');
+                    console.log(`🔍 SLIDE 10 DEBUG:`, {
+                        contentElement: !!sc,
+                        contentDisplay: sc?.style.display,
+                        contentOpacity: sc?.style.opacity,
+                        contentComputedOpacity: window.getComputedStyle(sc).opacity,
+                        h2Found: !!heading,
+                        badgesCount: badges.length,
+                        badgeComputedOpacity: badges.length > 0 ? window.getComputedStyle(badges[0]).opacity : 'N/A'
+                    });
+                }
+            }
+
+            // Create timeline with ScrollTrigger
+            const slideContent = slideEl.querySelector('.slide-content');
+            if (!slideContent) {
+                console.error(`❌ Slide ${slideIndex}: No .slide-content found!`);
+                return;
+            }
+
+            const tl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: slideEl,
+                    scroller: presentationEl,
+                    start: "top center",
+                    once: true,
+                    onEnter: () => console.log(`✅ ScrollTrigger fired for slide ${slideIndex}`)
+                }
+            });
+
+            if (slideIndex === 10) {
+                console.log(`🎬 Creating timeline for slide 10`, {
+                    badgesCount: badges.length,
+                    contentOpacity: slideContent.style.opacity
+                });
+                // Clear any CSS animation conflicts for slide 10
+                gsap.set(slideContent, { clearProps: "animation" });
+                badges.forEach(badge => gsap.set(badge, { clearProps: "animation" }));
+            }
+
+            // Make slide content visible immediately (before any child animations)
+            tl.fromTo(slideContent,
+                { opacity: 0 },
+                { opacity: 1, duration: 0.05 },
+                0
+            );
+
+            // Animate heading
+            if (heading) {
+                tl.fromTo(heading,
+                    { opacity: 0, y: -30 },
+                    { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" },
+                    "-=0.05"
+                );
+            }
+
+            // Animate h3 and h4 (for slides with subheadings)
+            const h3s = slideEl.querySelectorAll('h3');
+            const h4s = slideEl.querySelectorAll('h4');
+            if (h3s.length > 0) {
+                tl.fromTo(h3s,
+                    { opacity: 0, y: 20 },
+                    { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" },
+                    "-=0.3"
+                );
+            }
+            if (h4s.length > 0) {
+                tl.fromTo(h4s,
+                    { opacity: 0, y: 20 },
+                    { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" },
+                    "-=0.2"
+                );
+            }
+
+            // Animate university cards (for slide 2)
+            if (universityCards.length > 0) {
+                tl.fromTo(universityCards,
+                    { opacity: 0, y: 40, scale: 0.9 },
+                    { opacity: 1, y: 0, scale: 1, duration: 0.6, stagger: 0.15, ease: "back.out(1.2)" },
+                    "-=0.2"
+                );
+            }
+
+            // Animate domain label
+            if (domainLabel) {
+                tl.fromTo(domainLabel,
+                    { opacity: 0, x: -20 },
+                    { opacity: 1, x: 0, duration: 0.4, ease: "power2.out" },
+                    "-=0.5"
+                );
+            }
+
+            // Animate h1s (for portada and cierre)
+            if (h1s.length > 0 && cards.length === 0) {
+                tl.fromTo(h1s,
+                    { opacity: 0, y: 40 },
+                    { opacity: 1, y: 0, duration: 0.7, stagger: 0.2, ease: "back.out(1.5)" },
+                    "-=0.4"
+                );
+            }
+
+            // Animate domain intro elements
+            if (domainTitle) {
+                if (domainIcon) {
+                    tl.fromTo(domainIcon,
+                        { opacity: 0, scale: 0, rotation: -180 },
+                        { opacity: 1, scale: 1, rotation: 0, duration: 0.8, ease: "back.out(1.5)" },
+                        0
+                    );
+                }
+                tl.fromTo(domainTitle,
+                    { opacity: 0, y: -30 },
+                    { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" },
+                    "-=0.5"
+                );
+                if (domainSubtitle) {
+                    tl.fromTo(domainSubtitle,
+                        { opacity: 0, y: 20 },
+                        { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" },
+                        "-=0.3"
+                    );
+                }
+                if (domainDescription) {
+                    tl.fromTo(domainDescription,
+                        { opacity: 0, y: 20 },
+                        { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" },
+                        "-=0.2"
+                    );
+                }
+                if (domainPercentage) {
+                    tl.fromTo(domainPercentage,
+                        { opacity: 0, scale: 0.8 },
+                        { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.2)" },
+                        "-=0.2"
+                    );
+                }
+            }
+
+            // Animate cards
+            if (cards.length > 0) {
+                tl.fromTo(cards,
+                    { opacity: 0, y: 40, scale: 0.95 },
+                    { opacity: 1, y: 0, scale: 1, duration: 0.6, stagger: 0.12, ease: "back.out(1.2)" },
+                    "-=0.3"
+                );
+            }
+
+            // Animate info-cards
+            if (infoCards.length > 0) {
+                tl.fromTo(infoCards,
+                    { opacity: 0, y: 40, scale: 0.9 },
+                    { opacity: 1, y: 0, scale: 1, duration: 0.6, stagger: 0.15, ease: "back.out(1.2)" },
+                    "-=0.3"
+                );
+            }
+
+            // Animate timeline items
+            if (timelineItems.length > 0) {
+                tl.fromTo(timelineItems,
+                    { opacity: 0, x: -50 },
+                    { opacity: 1, x: 0, duration: 0.5, stagger: 0.15, ease: "power3.out" },
+                    "-=0.3"
+                );
+            }
+
+            // Animate checklist items
+            if (checklistItems.length > 0) {
+                tl.fromTo(checklistItems,
+                    { opacity: 0, x: 40, clipPath: "inset(0 100% 0 0)" },
+                    { opacity: 1, x: 0, clipPath: "inset(0 0% 0 0)", duration: 0.5, stagger: 0.12, ease: "power3.out" },
+                    "-=0.3"
+                );
+            }
+
+            // Animate comparison badges
+            if (badges.length > 0) {
+                tl.fromTo(badges,
+                    { opacity: 0, y: 50, scale: 0.8 },
+                    { opacity: 1, y: 0, scale: 1, duration: 0.6, stagger: 0.15, ease: "back.out(1.3)" },
+                    "-=0.3"
+                );
+            }
+
+            // Animate process circles (for RAG slide)
+            if (processCircles.length > 0) {
+                tl.fromTo(processCircles,
+                    { opacity: 0, scale: 0.5 },
+                    { opacity: 1, scale: 1, duration: 0.5, stagger: 0.15, ease: "back.out(1.5)" },
+                    0.3
+                );
+            }
+
+            // Animate process arrows (for RAG slide)
+            if (processArrows.length > 0) {
+                tl.fromTo(processArrows,
+                    { opacity: 0 },
+                    { opacity: 1, duration: 0.4, stagger: 0.15 },
+                    0.3
+                );
+            }
+
+            // Animate stat boxes
+            if (statBoxes.length > 0) {
+                tl.fromTo(statBoxes,
+                    { opacity: 0, scale: 0.7 },
+                    { opacity: 1, scale: 1, duration: 0.6, stagger: 0.12, ease: "back.out(1.4)" },
+                    "-=0.3"
+                );
+            }
+
+            // Animate bars
+            if (bars.length > 0) {
+                bars.forEach((bar, i) => {
+                    const originalHeight = bar.style.height;
+                    tl.fromTo(bar,
+                        { height: 0, opacity: 0 },
+                        { height: originalHeight, opacity: 1, duration: 0.7, ease: "power2.out" },
+                        0
+                    );
+                });
+            }
+
+            // Animate content boxes
+            if (contentBoxes.length > 0) {
+                tl.fromTo(contentBoxes,
+                    { opacity: 0, y: 20 },
+                    { opacity: 1, y: 0, duration: 0.4, stagger: 0.1, ease: "power2.out" },
+                    "-=0.2"
+                );
+            }
+
+            // Animate buttons/links
+            if (buttons.length > 0) {
+                tl.fromTo(buttons,
+                    { opacity: 0, y: 30 },
+                    { opacity: 1, y: 0, duration: 0.5, stagger: 0.1, ease: "back.out(1.2)" },
+                    "-=0.2"
+                );
+            }
+        }
+
+        // ========================================
+        // === APPLY ANIMATION TO ALL SLIDES ===
+        // ========================================
+
+        // Apply universal animation to all slides
+        console.log('🎨 Aplicando animaciones a todos los slides...');
+
+        // Find problematic slides (9 and 10) that need special handling
+        const problematicSlides = new Set();
+        slides.forEach((slide) => {
+            const h2 = slide.querySelector('h2');
+            if (h2) {
+                if (h2.textContent.includes('La Jerarquía')) {
+                    slide.classList.add('slide-problem');
+                    problematicSlides.add(slide);
+                    console.log('🔴 SLIDE 9 (La Jerarquía) marcada para manejo especial');
+                }
+                if (h2.textContent.includes('Tipos de Aprendizaje')) {
+                    slide.classList.add('slide-problem');
+                    problematicSlides.add(slide);
+                    console.log('🔴 SLIDE 10 (Tipos de Aprendizaje) marcada para manejo especial');
+                }
+            }
+        });
+
+        // Apply animations - skip problematic slides
+        slides.forEach((slide, index) => {
+            if (!problematicSlides.has(slide)) {
+                animateSlideOnEnter(slide);
+            } else {
+                console.log(`⏭️  Omitiendo slide problemático del sistema universal`);
+            }
+        });
+        console.log('✓ Animaciones configuradas para todos los slides');
+
+        // SPECIAL HANDLING FOR PROBLEMATIC SLIDES (9 and 10)
+        problematicSlides.forEach((slide) => {
+            const h2 = slide.querySelector('h2');
+            const content = slide.querySelector('.slide-content');
+            const domainLabel = slide.querySelector('.domain-label');
+
+            // Immediately make visible via inline styles
+            if (content) {
+                content.style.opacity = '1';
+                content.style.visibility = 'visible';
+            }
+
+            // Create immediate animation timeline (no ScrollTrigger)
+            const tl = gsap.timeline({ delay: 0.1 });
+
+            // Animate domain label
+            if (domainLabel) {
+                tl.fromTo(domainLabel,
+                    { opacity: 0, x: -20 },
+                    { opacity: 1, x: 0, duration: 0.4, ease: "power2.out" },
+                    0
+                );
+            }
+
+            // Animate h2
+            if (h2) {
+                tl.fromTo(h2,
+                    { opacity: 0, y: -30 },
+                    { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" },
+                    "-=0.3"
+                );
+            }
+
+            // SLIDE 9: Animate hierarchy levels
+            const hierarchyLevels = slide.querySelectorAll('.hierarchy-level');
+            if (hierarchyLevels.length > 0) {
+                hierarchyLevels.forEach((level) => {
+                    gsap.set(level, { clearProps: "animation" });
+                });
+                tl.fromTo(hierarchyLevels,
+                    { opacity: 0, x: -40 },
+                    { opacity: 1, x: 0, duration: 0.5, stagger: 0.12, ease: "power3.out" },
+                    "-=0.3"
+                );
+            }
+
+            // SLIDE 10: Animate comparison badges
+            const badges = slide.querySelectorAll('.comparison-badge');
+            if (badges.length > 0) {
+                badges.forEach((badge) => {
+                    gsap.set(badge, { clearProps: "animation" });
+                });
+                tl.fromTo(badges,
+                    { opacity: 0, y: 50, scale: 0.8 },
+                    { opacity: 1, y: 0, scale: 1, duration: 0.6, stagger: 0.15, ease: "back.out(1.3)" },
+                    "-=0.3"
+                );
+            }
+        });
+
+        // Add CSS overrides for problematic slides
+        const fixStyle = document.createElement('style');
+        fixStyle.textContent = `
+            body.gsap-ready .slide-problem .slide-content,
+            body.gsap-ready .slide-problem .hierarchy-level,
+            body.gsap-ready .slide-problem .comparison-badge,
+            body.gsap-ready .slide-problem h2,
+            body.gsap-ready .slide-problem .domain-label {
+                animation: none !important;
+                opacity: 1 !important;
+                visibility: visible !important;
+            }
+        `;
+        document.head.appendChild(fixStyle);
+
+        // ========================================
+        // === HOVER EFFECTS ===
+        // ========================================
+
+        // Cards - glow effect
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                gsap.to(card, {
+                    y: -6,
+                    boxShadow: "0 12px 30px rgba(157, 78, 221, 0.35), inset 0 0 0 1px rgba(157, 78, 221, 0.4)",
+                    duration: 0.25,
+                    ease: "power2.out"
+                });
+            });
+            card.addEventListener('mouseleave', () => {
+                gsap.to(card, {
+                    y: 0,
+                    boxShadow: "none",
+                    duration: 0.35,
+                    ease: "power2.inOut"
+                });
+            });
+        });
+
+        // Info Cards - subtle 3D tilt
+        document.querySelectorAll('.info-card').forEach(card => {
+            card.addEventListener('mouseenter', (e) => {
+                const rect = card.getBoundingClientRect();
+                const xPercent = ((e.clientX - rect.left) / rect.width - 0.5) * 10;
+
+                gsap.to(card, {
+                    y: -5,
+                    rotationY: xPercent,
+                    rotationX: -3,
+                    boxShadow: "0 15px 35px rgba(0, 217, 255, 0.25)",
+                    duration: 0.3,
+                    ease: "power2.out",
+                    transformOrigin: "center center"
+                });
+            });
+            card.addEventListener('mouseleave', () => {
+                gsap.to(card, {
+                    y: 0, rotationY: 0, rotationX: 0,
+                    boxShadow: "none",
+                    duration: 0.4,
+                    ease: "power2.inOut"
+                });
+            });
+        });
+
+        // Comparison Badges - scale + glow
+        document.querySelectorAll('.comparison-badge').forEach(badge => {
+            badge.style.transformOrigin = "center center";
+            badge.addEventListener('mouseenter', () => {
+                gsap.to(badge, {
+                    y: -8,
+                    scale: 1.05,
+                    boxShadow: "0 20px 40px rgba(0, 217, 255, 0.3)",
+                    duration: 0.25,
+                    ease: "power2.out"
+                });
+            });
+            badge.addEventListener('mouseleave', () => {
+                gsap.to(badge, {
+                    y: 0, scale: 1,
+                    boxShadow: "none",
+                    duration: 0.35,
+                    ease: "power2.inOut"
+                });
+            });
+        });
+
+        // Stat Boxes - pulse effect
+        document.querySelectorAll('.stat-box').forEach(box => {
+            // Set transform origin BOTTOM CENTER to grow upward, avoiding left/right cutoff
+            box.style.transformOrigin = "bottom center";
+
+            box.addEventListener('mouseenter', () => {
+                gsap.to(box, {
+                    scale: 1.06,
+                    y: -8,
+                    boxShadow: "0 8px 25px rgba(0, 217, 255, 0.4)",
+                    duration: 0.2,
+                    ease: "power2.out"
+                });
+            });
+            box.addEventListener('mouseleave', () => {
+                gsap.to(box, {
+                    scale: 1,
+                    y: 0,
+                    boxShadow: "none",
+                    duration: 0.3,
+                    ease: "power2.inOut"
+                });
+            });
+        });
+
+        // Final refresh
+        console.log('🔄 Refrescando ScrollTrigger...');
+        ScrollTrigger.refresh();
+        console.log('✓ ScrollTrigger refrescado');
+
+        // ========================================
+        // === ORIGINAL CODE (UNCHANGED) ===
+        // ========================================
+
+        const totalSlides = slides.length;
+
+        function updateSlideCounter() {
+            const scrollTop = presentationEl.scrollTop;
+            const slideHeight = window.innerHeight;
+            let currentSlide = Math.round(scrollTop / slideHeight) + 1;
+
+            if (currentSlide > totalSlides) currentSlide = totalSlides;
+            if (currentSlide < 1) currentSlide = 1;
+
+            document.getElementById('slide-count').textContent = `Slide ${currentSlide} / ${totalSlides}`;
+        }
+
+        function scrollToSlide(index) {
+            console.log(`📍 Navegando a slide ${index}`);
+            const slide = slides[index];
+            if (slide) {
+                slide.scrollIntoView({ behavior: 'smooth' });
+                console.log(`✓ Slide ${index} cargado`);
+            } else {
+                console.error(`✗ Slide ${index} no encontrado (total: ${slides.length})`);
+            }
+        }
+
+        // Setup counter
+        if (presentationEl) {
+            presentationEl.addEventListener('scroll', updateSlideCounter);
+            updateSlideCounter();
+            console.log('✓ Sistema de navegación inicializado');
+        } else {
+            console.error('❌ No se encontró .presentation element!');
+        }
+    </script>
+</body>
+</html>
